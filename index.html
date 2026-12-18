@@ -118,16 +118,16 @@
 
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 ml-auto">
         <!-- 다국어 번역 스위처 (Google Translate 기반) -->
-        <div id="langSwitcher" role="group" aria-label="Language"
-          class="flex items-center gap-0.5 rounded-lg border border-white/10 bg-[#15181F]/90 p-0.5 shrink-0">
-          <button type="button" data-lang-btn="ko" onclick="setLanguage('ko')" title="한국어" aria-label="한국어" aria-pressed="true"
-            class="lang-btn lang-btn-active">KO</button>
-          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" title="English" aria-label="English" aria-pressed="false"
-            class="lang-btn">EN</button>
-          <button type="button" data-lang-btn="ja" onclick="setLanguage('ja')" title="日本語" aria-label="日本語" aria-pressed="false"
-            class="lang-btn">JP</button>
-          <button type="button" data-lang-btn="zh-CN" onclick="setLanguage('zh-CN')" title="中文" aria-label="中文" aria-pressed="false"
-            class="lang-btn">CN</button>
+        <div id="langSwitcher" role="group" aria-label="Language" translate="no"
+          class="notranslate flex items-center gap-0.5 rounded-lg border border-white/10 bg-[#15181F]/90 p-0.5 shrink-0">
+          <button type="button" data-lang-btn="ko" onclick="setLanguage('ko')" title="한국어" aria-label="한국어" aria-pressed="true" translate="no"
+            class="notranslate lang-btn lang-btn-active">KO</button>
+          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" title="English" aria-label="English" aria-pressed="false" translate="no"
+            class="notranslate lang-btn">EN</button>
+          <button type="button" data-lang-btn="ja" onclick="setLanguage('ja')" title="日本語" aria-label="日本語" aria-pressed="false" translate="no"
+            class="notranslate lang-btn">JP</button>
+          <button type="button" data-lang-btn="zh-CN" onclick="setLanguage('zh-CN')" title="中文" aria-label="中文" aria-pressed="false" translate="no"
+            class="notranslate lang-btn">CN</button>
         </div>
         <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.04] text-slate-400 border border-white/10">
           로컬 모드
