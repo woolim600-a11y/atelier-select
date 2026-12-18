@@ -2105,6 +2105,20 @@
       renderProducts();
     }
 
+    /* ============================================================
+       🔥 쇼츠·릴스 화제 상품 HOT 스티커
+       isViral === true | source === 'shorts' | source === 'reels' | viralBadge === 'HOT'
+       ============================================================ */
+    function isViralProduct(item) {
+      if (!item) return false;
+      return item.isViral === true || item.source === 'shorts' || item.source === 'reels' || item.viralBadge === 'HOT';
+    }
+
+    function getHotBadgeHtml(item) {
+      if (!isViralProduct(item)) return '';
+      return `<span class="absolute top-2.5 left-2.5 z-10 bg-red-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md shadow-md tracking-wider" aria-label="쇼츠·릴스 화제 상품 HOT">HOT</span>`;
+    }
+
     function renderTop10() {
       const grid = document.getElementById('top10Grid');
       if (!grid) return;
@@ -2126,6 +2140,7 @@
         const platformBadge = isToss
           ? `<span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40 backdrop-blur-xs">토스</span>`
           : `<span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-[#0E1014]/85 text-slate-200 border border-white/20 backdrop-blur-xs">쿠팡</span>`;
+        const hotBadge = getHotBadgeHtml(item);
         return `
           <article role="button" tabindex="0" onclick="openDetailModal('${safeId}')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetailModal('${safeId}');}"
@@ -2135,7 +2150,8 @@
               <img src="${safeImg}" alt="${safeTitle}" loading="lazy"
                 onerror="this.src='${FALLBACK_IMAGE}'"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isClosed ? 'grayscale opacity-50' : ''}" />
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#C8A96E] text-[#0E1014] shadow">TOP ${rank}</span>
+              ${hotBadge}
+              <span class="absolute ${hotBadge ? 'top-10 left-2.5' : 'top-2 left-2'} px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#C8A96E] text-[#0E1014] shadow">TOP ${rank}</span>
               <div class="absolute top-2 right-2">${platformBadge}</div>
               ${isClosed ? `<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10.5px] font-semibold bg-zinc-900/90 text-zinc-300 border border-white/10">${escapeAttr(item.status)}</span>` : ''}
             </div>
@@ -2297,6 +2313,8 @@
 
         const categoryBadge = `<span class="px-2.5 py-1 rounded text-[11px] backdrop-blur-xs ${getCategoryBadgeStyle(itemCat)}">${escapeAttr(itemCat)}</span>`;
 
+        const hotBadge = getHotBadgeHtml(item);
+
         let statusBadge = '';
         if (item.status === '마감임박') {
           statusBadge = `<span class="px-2 py-1 rounded text-[11px] font-bold bg-amber-500/90 text-[#0E1014]">마감임박</span>`;
@@ -2340,7 +2358,8 @@
                 alt="${safeTitle}"
                 onerror="this.src='${FALLBACK_IMAGE}'"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isClosed ? 'grayscale opacity-50' : ''}" />
-              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+              ${hotBadge}
+              <div class="absolute ${hotBadge ? 'top-10' : 'top-3'} left-3 flex flex-wrap items-center gap-1.5">
                 ${platformBadge}
                 ${categoryBadge}
                 ${statusBadge}
