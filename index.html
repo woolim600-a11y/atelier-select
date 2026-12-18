@@ -2273,6 +2273,10 @@
           .map(x => x.item);
       }
 
+      // 🔥 HOT(쇼츠·릴스 화제) 상품 선순위 정렬 — 항상 최상단에 배치.
+      // 페이지네이션(slice) 전에 적용하며, 안정 정렬이므로 HOT 그룹 내부와 비HOT 그룹 내부의 기존 순서(최신순/검색 점수순)는 그대로 유지된다.
+      filtered = filtered.slice().sort((a, b) => isViralProduct(b) - isViralProduct(a));
+
       const infoEl = document.getElementById('searchResultInfo');
       if (infoEl) {
         if (rawQuery) {
