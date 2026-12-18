@@ -113,7 +113,7 @@
     font.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
     .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q { background: transparent !important; box-shadow: none !important; }
   </style>
-  <!-- 구조화 데이터: WebSite + ItemList (검색 스니펫용) -->
+  <!-- 구조화 데이터: WebSite + BreadcrumbList + ItemList (검색 스니펫용) -->
   <script type="application/ld+json" id="jsonLdSite">{
   "@context": "https://schema.org",
   "@graph": [
@@ -132,6 +132,30 @@
         },
         "query-input": "required name=search_term_string"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://atelier-select-one.vercel.app/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://atelier-select-one.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "카테고리별 인기 TOP 10",
+          "item": "https://atelier-select-one.vercel.app/#top10Section"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "전체 상품",
+          "item": "https://atelier-select-one.vercel.app/#productGrid"
+        }
+      ]
     },
     {
       "@type": "ItemList",
@@ -911,7 +935,11 @@
     { "@type": "Country", "name": "PH" },
     { "@type": "Country", "name": "TR" }
   ],
-  "knowsLanguage": ["ko", "en", "tl", "tr", "ja", "zh"]
+  "knowsLanguage": ["ko", "en", "tl", "tr", "ja", "zh"],
+  "sameAs": [
+    "https://kr.pinterest.com/atelierselectkr/",
+    "https://medium.com/@atelier.select.kr"
+  ]
 }</script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#C8A96E]/30 selection:text-[#DFC38C]">
