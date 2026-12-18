@@ -624,6 +624,8 @@
     let storeConfig = { ...defaultConfig, ...safeJsonParse(localStorage.getItem(STORAGE_CONFIG), {}) };
     let products = safeJsonParse(localStorage.getItem(STORAGE_PRODUCTS), defaultProducts);
     if (!Array.isArray(products)) products = [...defaultProducts];
+    products = products.map(p => ({ ...p, title: (p.title || '').replace(/^\[(토스 쉐어링크|쿠팡파트너스)\]\s*/, '') }));
+    localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
     let securityConfig = { ...defaultSecurity, ...safeJsonParse(localStorage.getItem(STORAGE_SECURITY), {}) };
 
     window.__onCloudProductsUpdated = function(cloudList) {
