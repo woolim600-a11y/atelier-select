@@ -1144,7 +1144,10 @@
     </section>
 
     <!-- 상품 그리드 -->
-    <section id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+    <section id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-mt-24"></section>
+
+    <!-- 페이지네이션 (100개 단위) -->
+    <nav id="pagination" aria-label="상품 페이지네이션" class="hidden flex-col items-center gap-4 pt-1"></nav>
 
     <!-- 빈 상태 -->
     <div id="emptyState" class="hidden rounded-xl bg-[#15181F] border border-white/[0.08] p-14 text-center space-y-2">
@@ -1469,6 +1472,8 @@
     let isAdmin = false;
     let currentFilter = 'all';
     let currentCategory = 'all';
+    const PAGE_SIZE = 100;
+    let currentPage = 1;
     let currentDetailItemId = null;
     let pendingDeepLinkItemId = null;
     let toastTimer = null;
@@ -1886,6 +1891,7 @@
 
     function setPlatformFilter(platform) {
       currentFilter = platform;
+      currentPage = 1;
       paintPlatformButtons();
       renderProducts();
     }
@@ -1902,6 +1908,7 @@
 
     function setCategoryFilter(category) {
       currentCategory = category;
+      currentPage = 1;
       paintCategoryButtons();
       // 주소창의 ?cat= 값도 함께 맞춰 두어 새로고침·공유 시 같은 탭이 열리게 합니다.
       syncCategoryParam();
@@ -2084,6 +2091,7 @@
         paintPlatformButtons();
         syncCategoryParam();
       }
+      currentPage = 1;
       updateSearchClearBtn();
       renderProducts();
     }
@@ -2092,6 +2100,7 @@
       const input = document.getElementById('searchInput');
       if (input) { input.value = ''; input.focus(); }
       clearUrlParam('q');
+      currentPage = 1;
       updateSearchClearBtn();
       renderProducts();
     }
@@ -2144,6 +2153,89 @@
       scheduleRetranslate();
     }
 
+    /* ============================================================
+       페이지네이션 — 100개 단위 (PAGE_SIZE)
+       ============================================================ */
+    function getPaginationPageList(totalPages, cur) {
+      if (totalPages <= 7) {
+        return Array.from({ length: totalPages }, (_, i) => i + 1);
+      }
+      const set = new Set([1, totalPages, cur - 1, cur, cur + 1]);
+      if (cur <= 3) { set.add(2); set.add(3); set.add(4); }
+      if (cur >= totalPages - 2) { set.add(totalPages - 1); set.add(totalPages - 2); set.add(totalPages - 3); }
+      const sorted = Array.from(set).filter(n => n >= 1 && n <= totalPages).sort((a, b) => a - b);
+      const out = [];
+      let prev = 0;
+      sorted.forEach(n => {
+        if (prev && n - prev > 1) out.push('…');
+        out.push(n);
+        prev = n;
+      });
+      return out;
+    }
+
+    function renderPagination(totalItems) {
+      const nav = document.getElementById('pagination');
+      if (!nav) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+      if (totalItems === 0 || totalPages <= 1) {
+        nav.innerHTML = '';
+        nav.dataset.totalPages = '1';
+        nav.classList.add('hidden');
+        nav.classList.remove('flex');
+        return;
+      }
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+      const start = (currentPage - 1) * PAGE_SIZE + 1;
+      const end = Math.min(currentPage * PAGE_SIZE, totalItems);
+
+      const base = 'inline-flex items-center justify-center min-w-[2.5rem] h-10 px-3.5 rounded-lg text-sm transition select-none';
+      const navEnabled = `${base} font-bold bg-[#1C2029] text-[#DFC38C] border border-[#C8A96E]/55 hover:bg-[#C8A96E] hover:text-[#0E1014] hover:border-[#C8A96E] cursor-pointer`;
+      const navDisabled = `${base} font-semibold bg-[#15181F] text-slate-600 border border-white/[0.06] cursor-not-allowed`;
+      const pageActive = `${base} font-extrabold bg-gradient-to-br from-[#DFC38C] to-[#B49254] text-[#0E1014] border border-[#C8A96E] shadow-[0_0_18px_rgba(200,169,110,0.35)] cursor-default`;
+      const pageIdle = `${base} font-semibold bg-[#15181F] text-slate-300 border border-[#C8A96E]/25 hover:border-[#C8A96E]/70 hover:text-[#DFC38C] hover:bg-[#1C2029] cursor-pointer`;
+
+      const parts = [];
+      parts.push(currentPage > 1
+        ? `<button type="button" onclick="goToPage(${currentPage - 1})" class="${navEnabled}" aria-label="이전 페이지">이전</button>`
+        : `<button type="button" disabled class="${navDisabled}" aria-label="이전 페이지 없음">이전</button>`);
+
+      getPaginationPageList(totalPages, currentPage).forEach(p => {
+        if (p === '…') {
+          parts.push(`<span class="inline-flex items-center justify-center min-w-[2rem] h-10 text-slate-500 select-none" aria-hidden="true">…</span>`);
+        } else if (p === currentPage) {
+          parts.push(`<button type="button" aria-current="page" class="${pageActive}">${p}</button>`);
+        } else {
+          parts.push(`<button type="button" onclick="goToPage(${p})" class="${pageIdle}" aria-label="${p}페이지">${p}</button>`);
+        }
+      });
+
+      parts.push(currentPage < totalPages
+        ? `<button type="button" onclick="goToPage(${currentPage + 1})" class="${navEnabled}" aria-label="다음 페이지">다음</button>`
+        : `<button type="button" disabled class="${navDisabled}" aria-label="다음 페이지 없음">다음</button>`);
+
+      nav.dataset.totalPages = String(totalPages);
+      nav.innerHTML = `
+        <p class="text-xs sm:text-sm text-slate-400 tracking-wide">
+          <span class="text-[#DFC38C] font-bold">${start}–${end}</span> / 총 ${totalItems.toLocaleString('ko-KR')}개
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">${parts.join('')}</div>
+      `;
+      nav.classList.remove('hidden');
+      nav.classList.add('flex');
+    }
+
+    function goToPage(page) {
+      const nav = document.getElementById('pagination');
+      const totalPages = Number(nav && nav.dataset.totalPages) || 1;
+      const target = Math.min(Math.max(1, Number(page) || 1), totalPages);
+      if (target === currentPage) return;
+      currentPage = target;
+      renderProducts();
+      const grid = document.getElementById('productGrid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       const emptyState = document.getElementById('emptyState');
@@ -2180,12 +2272,18 @@
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
+        renderPagination(0);
         scheduleRetranslate();
         return;
       }
       emptyState.classList.add('hidden');
 
-      grid.innerHTML = filtered.map(item => {
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+      grid.innerHTML = pageItems.map(item => {
         const isToss = item.platform === 'toss';
         const itemCat = item.category || '생필품';
         const isClosed = item.status === '종료' || item.status === '품절';
@@ -2276,6 +2374,7 @@
         `;
       }).join('');
 
+      renderPagination(filtered.length);
       scheduleRetranslate();
     }
 
