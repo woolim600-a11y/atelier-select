@@ -52,13 +52,61 @@
     ::-webkit-scrollbar-track { background: #0E1014; }
     ::-webkit-scrollbar-thumb { background: #2A2F3D; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #C8A96E; }
+
+    /* ===== 언어 전환 버튼 (다크·골드 럭셔리 스타일) ===== */
+    .lang-btn {
+      -webkit-tap-highlight-color: transparent;
+      min-width: 1.75rem;
+      padding: 0.3rem 0.35rem;
+      border-radius: 0.375rem;
+      font-size: 10.5px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #98A1B2;
+      transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .lang-btn:hover { color: #DFC38C; background: rgba(200, 169, 110, .12); }
+    .lang-btn-active,
+    .lang-btn-active:hover {
+      background: linear-gradient(135deg, #D2B47A 0%, #B49254 100%);
+      color: #0E1014;
+      box-shadow: 0 1px 6px rgba(200, 169, 110, .28);
+    }
+    @media (min-width: 640px) {
+      .lang-btn { min-width: 2rem; padding: 0.32rem 0.45rem; font-size: 11px; }
+    }
+
+    /* ===== Google Translate 기본 UI 완전 숨김 (상단 배너·툴팁·로고) ===== */
+    #google_translate_element {
+      position: absolute !important;
+      left: -9999px !important;
+      top: 0 !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    iframe.goog-te-banner-frame,
+    iframe.skiptranslate,
+    .goog-te-banner-frame,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    .goog-te-spinner-pos,
+    .goog-logo-link,
+    .goog-te-gadget > span { display: none !important; }
+    .goog-te-gadget { font-size: 0 !important; color: transparent !important; }
+    body { top: 0 !important; }
+    html { margin-top: 0 !important; }
+    .goog-text-highlight { background: none !important; box-shadow: none !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#C8A96E]/30 selection:text-[#DFC38C]">
 
   <!-- 상단 네비게이션 -->
   <header class="sticky top-0 z-30 bg-[#0E1014]/90 backdrop-blur-md border-b border-white/[0.08]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[5rem] py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <div class="flex items-center gap-3.5 min-w-0">
         <div class="w-10 h-10 rounded-lg border border-[#C8A96E]/45 bg-[#15181F] flex items-center justify-center font-serif-luxury text-lg font-bold text-[#C8A96E] shrink-0">
           A
@@ -68,7 +116,19 @@
         </h1>
       </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 ml-auto">
+        <!-- 다국어 번역 스위처 (Google Translate 기반) -->
+        <div id="langSwitcher" role="group" aria-label="Language"
+          class="flex items-center gap-0.5 rounded-lg border border-white/10 bg-[#15181F]/90 p-0.5 shrink-0">
+          <button type="button" data-lang-btn="ko" onclick="setLanguage('ko')" title="한국어" aria-label="한국어" aria-pressed="true"
+            class="lang-btn lang-btn-active">KO</button>
+          <button type="button" data-lang-btn="en" onclick="setLanguage('en')" title="English" aria-label="English" aria-pressed="false"
+            class="lang-btn">EN</button>
+          <button type="button" data-lang-btn="ja" onclick="setLanguage('ja')" title="日本語" aria-label="日本語" aria-pressed="false"
+            class="lang-btn">JP</button>
+          <button type="button" data-lang-btn="zh-CN" onclick="setLanguage('zh-CN')" title="中文" aria-label="中文" aria-pressed="false"
+            class="lang-btn">CN</button>
+        </div>
         <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.04] text-slate-400 border border-white/10">
           로컬 모드
         </span>
@@ -825,6 +885,8 @@
           </article>
         `;
       }).join('');
+
+      scheduleRetranslate();
     }
 
     function handleAdminButtonClick() {
@@ -1205,7 +1267,126 @@
       document.getElementById(modalId).classList.add('hidden');
     }
 
+    /* ============================================================
+       다국어 번역 — 헤더의 KO / EN / JP / CN 버튼
+       Google Translate Website Translator를 사용하되 기본 UI는 숨기고
+       커스텀 버튼으로만 언어를 전환합니다. (기존 기능은 건드리지 않음)
+       ============================================================ */
+    const LANG_STORAGE_KEY = 'atelier_select_lang';
+    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh-CN'];
+    let currentLanguage = 'ko';
+    let translateRetryTimer = null;
+    let retranslateTimer = null;
+
+    function googleTranslateElementInit() {
+      if (!window.google || !google.translate) return;
+      if (!document.getElementById('google_translate_element')) return;
+      new google.translate.TranslateElement({
+        pageLanguage: 'ko',
+        includedLanguages: 'ko,en,ja,zh-CN',
+        autoDisplay: false,
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+      restoreSavedLanguage();
+    }
+    window.googleTranslateElementInit = googleTranslateElementInit;
+
+    function renderLanguageButtons() {
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === currentLanguage;
+        btn.classList.toggle('lang-btn-active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    function restoreSavedLanguage() {
+      let saved = 'ko';
+      try { saved = localStorage.getItem(LANG_STORAGE_KEY) || 'ko'; } catch (e) { saved = 'ko'; }
+      if (!SUPPORTED_LANGS.includes(saved)) saved = 'ko';
+      currentLanguage = saved;
+      renderLanguageButtons();
+      applyLanguage(saved);
+    }
+
+    function setLanguage(code) {
+      if (!SUPPORTED_LANGS.includes(code)) return;
+      currentLanguage = code;
+      try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (e) { /* 저장 불가 시 무시 */ }
+      renderLanguageButtons();
+      applyLanguage(code);
+    }
+
+    function applyLanguage(code, attempt = 0) {
+      const combo = document.querySelector('.goog-te-combo');
+      if (!combo) {
+        // 아직 위젯이 준비되지 않았다면 최대 6초간 재시도
+        if (attempt < 20) {
+          clearTimeout(translateRetryTimer);
+          translateRetryTimer = setTimeout(() => applyLanguage(code, attempt + 1), 300);
+          return;
+        }
+        fallbackWithCookie(code);
+        return;
+      }
+      if (code === 'ko') clearGoogTransCookie();
+      if (combo.value !== code) {
+        combo.value = code;
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    // 상품 목록이 다시 그려진 뒤 번역 상태를 따라가게 합니다.
+    function scheduleRetranslate() {
+      if (currentLanguage === 'ko') return;
+      clearTimeout(retranslateTimer);
+      retranslateTimer = setTimeout(() => {
+        const combo = document.querySelector('.goog-te-combo');
+        if (!combo) return;
+        combo.value = currentLanguage;
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      }, 800);
+    }
+
+    function setGoogTransCookie(code) {
+      const host = location.hostname;
+      const value = `/ko/${code}`;
+      document.cookie = `googtrans=${value};path=/`;
+      document.cookie = `googtrans=${value};path=/;domain=${host}`;
+      const parts = host.split('.');
+      if (parts.length >= 3) {
+        document.cookie = `googtrans=${value};path=/;domain=.${parts.slice(-2).join('.')}`;
+      }
+    }
+
+    function clearGoogTransCookie() {
+      const host = location.hostname;
+      const expire = 'expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      document.cookie = `googtrans=;${expire}`;
+      document.cookie = `googtrans=;${expire};domain=${host}`;
+      const parts = host.split('.');
+      if (parts.length >= 3) {
+        document.cookie = `googtrans=;${expire};domain=.${parts.slice(-2).join('.')}`;
+      }
+    }
+
+    // 위젯 스크립트를 불러오지 못한 환경에서의 마지막 수단 (새로고침 반복 방지)
+    function fallbackWithCookie(code) {
+      try {
+        if (sessionStorage.getItem('atelier_lang_fallback') === code) return;
+        sessionStorage.setItem('atelier_lang_fallback', code);
+      } catch (e) {
+        return;
+      }
+      if (code === 'ko') clearGoogTransCookie();
+      else setGoogTransCookie(code);
+      location.reload();
+    }
+
     init();
   </script>
+
+  <!-- Google Translate 위젯 마운트 지점 (화면에는 CSS로 완전히 숨김) -->
+  <div id="google_translate_element" aria-hidden="true"></div>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>
