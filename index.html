@@ -157,11 +157,11 @@
           </button>
           <button type="button" onclick="setPlatformFilter('toss')" id="filter-toss"
             class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#15181F] text-slate-300 border border-white/10 hover:border-[#C8A96E]/40 transition shrink-0">
-            토스 쉐어링크
+            토스
           </button>
           <button type="button" onclick="setPlatformFilter('coupang')" id="filter-coupang"
             class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#15181F] text-slate-300 border border-white/10 hover:border-[#C8A96E]/40 transition shrink-0">
-            쿠팡파트너스
+            쿠팡
           </button>
         </div>
 
@@ -285,8 +285,8 @@
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">제휴 플랫폼 *</label>
             <select id="prodPlatform" required class="w-full px-2.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 text-xs focus:outline-none focus:border-[#C8A96E]">
-              <option value="toss">토스 쉐어링크</option>
-              <option value="coupang">쿠팡파트너스</option>
+              <option value="toss">토스</option>
+              <option value="coupang">쿠팡</option>
             </select>
           </div>
           <div>
@@ -528,7 +528,7 @@
         platform: 'toss',
         category: '차량',
         status: '안내중',
-        title: '[토스 쉐어링크] 차량용 맥세이프 무선충전 거치대',
+        title: '차량용 맥세이프 무선충전 거치대',
         url: 'https://toss.im',
         originalPrice: 58000,
         price: 36900,
@@ -541,7 +541,7 @@
         platform: 'coupang',
         category: '자취생',
         status: '안내중',
-        title: '[쿠팡파트너스] 원룸 공간활용 접이식 건조대',
+        title: '원룸 공간활용 접이식 건조대',
         url: 'https://www.coupang.com',
         originalPrice: 49000,
         price: 31800,
@@ -554,7 +554,7 @@
         platform: 'toss',
         category: '식품',
         status: '안내중',
-        title: '[토스 쉐어링크] 간편 조리 한우 차돌박이 밀키트',
+        title: '간편 조리 한우 차돌박이 밀키트',
         url: 'https://toss.im',
         originalPrice: 24900,
         price: 16900,
@@ -567,7 +567,7 @@
         platform: 'coupang',
         category: '쓸데없는',
         status: '마감임박',
-        title: '[쿠팡파트너스] 데스크 포인트 황동 미니 벨',
+        title: '데스크 포인트 황동 미니 벨',
         url: 'https://www.coupang.com',
         originalPrice: 35000,
         price: 22900,
@@ -580,7 +580,7 @@
         platform: 'toss',
         category: '초고가',
         status: '안내중',
-        title: '[토스 쉐어링크] 전자동 에스프레소 머신 플래그십',
+        title: '전자동 에스프레소 머신 플래그십',
         url: 'https://toss.im',
         originalPrice: 2890000,
         price: 2390000,
@@ -742,8 +742,8 @@
         const safeTitle = escapeAttr(item.title || '');
 
         const platformBadge = isToss
-          ? `<span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40 backdrop-blur-xs">토스 쉐어링크</span>`
-          : `<span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#0E1014]/85 text-slate-200 border border-white/20 backdrop-blur-xs">쿠팡파트너스</span>`;
+          ? `<span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40 backdrop-blur-xs">토스</span>`
+          : `<span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#0E1014]/85 text-slate-200 border border-white/20 backdrop-blur-xs">쿠팡</span>`;
 
         const categoryBadge = `<span class="px-2.5 py-1 rounded text-[11px] backdrop-blur-xs ${getCategoryBadgeStyle(itemCat)}">${escapeAttr(itemCat)}</span>`;
 
@@ -1164,7 +1164,7 @@
       const isClosed = item.status === '종료' || item.status === '품절';
       document.getElementById('detailImg').src = item.image || FALLBACK_IMAGE;
       document.getElementById('detailDate').textContent = `등록일 ${item.createdAt || ''}`;
-      document.getElementById('detailPlatformLabel').textContent = `${isToss ? '토스 쉐어링크' : '쿠팡파트너스'} · ${itemCat}`;
+      document.getElementById('detailPlatformLabel').textContent = `${isToss ? '토스' : '쿠팡'} · ${itemCat}`;
       document.getElementById('detailTitle').textContent = item.title || '';
       document.getElementById('detailDesc').textContent = item.desc || '';
 
@@ -1176,7 +1176,7 @@
       document.getElementById('detailOriginalPrice').textContent = hasDiscount ? formatPrice(item.originalPrice) : '';
 
       const badges = [
-        `<span class="px-2.5 py-1 rounded text-xs font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40">${isToss ? '토스 쉐어링크' : '쿠팡파트너스'}</span>`,
+        `<span class="px-2.5 py-1 rounded text-xs font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40">${isToss ? '토스' : '쿠팡'}</span>`,
         `<span class="px-2.5 py-1 rounded text-xs ${getCategoryBadgeStyle(itemCat)}">${escapeAttr(itemCat)}</span>`
       ];
       if (item.status !== '안내중' && item.status !== '판매중') {
