@@ -1280,6 +1280,14 @@
     let translateRetryTimer = null;
     let retranslateTimer = null;
 
+    // 한국어 원문 복귀 시 사용하는 1회성 플래그: 이 페이지에서는 잠시 유지해 재로딩 반복을 막고,
+    // 4초 뒤에 지워 사용자가 다시 눌렀을 때는 정상 동작하게 합니다.
+    try {
+      if (sessionStorage.getItem('atelier_lang_ko_reset') === '1') {
+        setTimeout(() => { try { sessionStorage.removeItem('atelier_lang_ko_reset'); } catch (e) {} }, 4000);
+      }
+    } catch (e) { /* 저장 불가 시 무시 */ }
+
     function googleTranslateElementInit() {
       if (!window.google || !google.translate) return;
       if (!document.getElementById('google_translate_element')) return;
@@ -1330,7 +1338,18 @@
         fallbackWithCookie(code);
         return;
       }
-      if (code === 'ko') clearGoogTransCookie();
+      if (code === 'ko') {
+        clearGoogTransCookie();
+        // 번역된 화면을 '원문'으로 되돌릴 때는 재번역이 아니라 새로고침이 확실합니다.
+        const pageIsTranslated = document.querySelectorAll('font[dir="auto"]').length > 0;
+        if (!pageIsTranslated) return;
+        let guard = null;
+        try { guard = sessionStorage.getItem('atelier_lang_ko_reset'); } catch (e) { guard = '1'; }
+        if (guard === '1') return; // 이미 시도한 경우에는 반복하지 않음
+        try { sessionStorage.setItem('atelier_lang_ko_reset', '1'); } catch (e) { /* 저장 불가 시 무시 */ }
+        location.reload();
+        return;
+      }
       if (combo.value !== code) {
         combo.value = code;
         combo.dispatchEvent(new Event('change', { bubbles: true }));
