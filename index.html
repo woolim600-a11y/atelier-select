@@ -1514,21 +1514,27 @@
       if (!q) return null;
       const choseong = isChoseongQuery(q);
       const terms = new Set([q]);
+      const specificTerms = new Set([q]);
       if (!choseong) {
         SYNONYM_GROUPS_NORM.forEach(group => {
           let triggered = false;
           for (const t of group) {
             if (!t) continue;
-            if (t === q) { triggered = true; break; }
+            if (t === q) { triggered = true; specificTerms.add(t); break; }
             if (t.length >= 2 && q.length >= 2) {
               if (t.includes(q) || q.includes(t)) { triggered = true; break; }
-              if (Math.abs(t.length - q.length) <= 1 && levenshtein(q, t, 1) <= 1) { triggered = true; break; }
+              // 오타가 있는 검색어(3글자 이상)만 비슷한 동의어를 끌어옵니다. (예: 다이손 → 다이슨)
+              if (q.length >= 3 && t.length >= 3 && Math.abs(t.length - q.length) <= 1 && levenshtein(q, t, 1) <= 1) {
+                triggered = true;
+                specificTerms.add(t);
+                break;
+              }
             }
           }
           if (triggered) group.forEach(t => terms.add(t));
         });
       }
-      return { q, choseong, terms: Array.from(terms), expanded: terms.size > 1 };
+      return { q, choseong, terms: Array.from(terms), specificTerms, expanded: terms.size > 1 };
     }
 
     function scoreSearchMatch(item, sq) {
@@ -1541,11 +1547,20 @@
       if (doc.descNorm.includes(q)) score = Math.max(score, 52);
 
       if (sq.expanded) {
+        let synHits = 0;
         for (const t of sq.terms) {
           if (t === q || t.length < 2) continue;
-          if (doc.titleNorm.includes(t)) score = Math.max(score, 72);
-          else if (doc.catNorm.includes(t)) score = Math.max(score, 66);
-          else if (doc.descNorm.includes(t)) score = Math.max(score, 36);
+          const isSpecific = sq.specificTerms && sq.specificTerms.has(t);
+          if (doc.titleNorm.includes(t)) {
+            synHits++;
+            score = Math.max(score, (isSpecific ? 86 : 72) + Math.min(synHits - 1, 4) * 3);
+          } else if (doc.catNorm.includes(t)) {
+            synHits++;
+            score = Math.max(score, isSpecific ? 80 : 66);
+          } else if (doc.descNorm.includes(t)) {
+            synHits++;
+            score = Math.max(score, 36 + Math.min(synHits - 1, 4) * 2);
+          }
         }
       }
 
