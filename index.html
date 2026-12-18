@@ -6,14 +6,23 @@
   <title>ATELIER SELECT</title>
   <meta name="google-site-verification" content="1P0GKAPMofQWqKcZoLHbLzZuMR_h-JgWOTc8Wmvv-oc" />
   <meta name="description" content="ATELIER SELECT — 차량, 생필품, 자취생, 식품, 쓸데없는, 초고가, 디지털·가전, 뷰티·패션, 건강·헬스, 홈·인테리어 10개 카테고리 125개 상품을 큐레이션하는 개인 쇼핑몰. 토스 쉐어링크 및 쿠팡파트너스 제휴 상품 추천." />
-  <meta name="keywords" content="ATELIER SELECT, 아틀리에 셀렉트, 큐레이션 쇼핑몰, 자취생 추천템, 생필품 추천, 차량용품, 쿠팡파트너스, 토스 쉐어링크" />
+  <meta name="keywords" content="ATELIER SELECT, 아틀리에 셀렉트, 큐레이션 쇼핑몰, 자취생 추천템, 생필품 추천, 차량용품, 쓸데없는 선물, 초고가 아이템, 쿠팡파트너스, 토스 쉐어링크, Coupang finds Korea, living in Korea essentials, weird Korean gadgets, Korean gift delivery, Coupang budol finds Korea, padala gift Korea, OFW Korea essentials, Kore alışveriş listesi, Güney Kore hediye, ilginç Kore ürünleri, Kore lüks hediye" />
   <meta name="robots" content="index, follow" />
+  <meta http-equiv="content-language" content="ko-KR" />
+  <meta name="geo.region" content="KR" />
   <link rel="canonical" href="https://atelier-select-one.vercel.app/" />
+  <link rel="alternate" hreflang="ko-KR" href="https://atelier-select-one.vercel.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://atelier-select-one.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ATELIER SELECT" />
   <meta property="og:description" content="ATELIER SELECT — 차량, 생필품, 자취생, 식품, 쓸데없는, 초고가, 디지털·가전, 뷰티·패션, 건강·헬스, 홈·인테리어 10개 카테고리 125개 상품을 큐레이션하는 개인 쇼핑몰. 토스 쉐어링크 및 쿠팡파트너스 제휴 상품 추천." />
   <meta property="og:url" content="https://atelier-select-one.vercel.app/" />
   <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="en_PH" />
+  <meta property="og:locale:alternate" content="tr_TR" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="zh_CN" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -886,6 +895,23 @@
     }
   ]
 }</script>
+  <!-- 구조화 데이터: OnlineStore (한국 1순위 + US·PH·TR 글로벌 보조 노출) -->
+  <script type="application/ld+json" id="jsonLdGlobalStore">{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "@id": "https://atelier-select-one.vercel.app/#onlinestore",
+  "name": "ATELIER SELECT",
+  "alternateName": ["아틀리에 셀렉트", "Atelier Select Korea", "ATELIER SELECT Kore"],
+  "url": "https://atelier-select-one.vercel.app/",
+  "description": "한국 쿠팡파트너스·토스 쉐어링크 기반 프리미엄 큐레이션 쇼핑몰. 한국 거주 외국인(주한미군·유학생·주재원), 재외동포 선물, 호기심·초고가 아이템을 10개 카테고리 125개 상품으로 정리했습니다. Korea-based curated affiliate store for US/PH/TR visitors; delivery within South Korea only.",
+  "areaServed": [
+    { "@type": "Country", "name": "KR" },
+    { "@type": "Country", "name": "US" },
+    { "@type": "Country", "name": "PH" },
+    { "@type": "Country", "name": "TR" }
+  ],
+  "knowsLanguage": ["ko", "en", "tl", "tr", "ja", "zh"]
+}</script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#C8A96E]/30 selection:text-[#DFC38C]">
 
@@ -913,6 +939,8 @@
             class="notranslate lang-btn">JP</button>
           <button type="button" data-lang-btn="zh-CN" onclick="setLanguage('zh-CN')" title="中文" aria-label="中文" aria-pressed="false" translate="no"
             class="notranslate lang-btn">CN</button>
+          <button type="button" data-lang-btn="tr" onclick="setLanguage('tr')" title="Türkçe" aria-label="Türkçe" aria-pressed="false" translate="no"
+            class="notranslate lang-btn">TR</button>
         </div>
         <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.04] text-slate-400 border border-white/10">
           로컬 모드
@@ -1106,6 +1134,15 @@
       </div>
       <p class="text-[11px] text-slate-600">
         본 사이트는 제휴 링크 안내 서비스이며, 상품 정보·가격·재고·결제 및 배송 책임은 연결된 각 제휴 판매처에 있습니다.
+      </p>
+      <p class="text-[11px] text-slate-600" lang="en">
+        International visitors (US · PH · TR): tap KO · EN · JP · CN · TR above to read this page in your language. Delivery and payment are available within South Korea only. Coupang Partners &amp; Toss ShareLink affiliate disclosure applies.
+      </p>
+      <p class="text-[11px] text-slate-600" lang="tl">
+        Para sa mga bisita mula sa Pilipinas: gamitin ang EN button sa itaas para basahin ang pahina sa Ingles. Ang delivery at payment ay para lamang sa South Korea.
+      </p>
+      <p class="text-[11px] text-slate-600" lang="tr">
+        Türkiye'den ziyaretçiler: sayfayı Türkçe okumak için üstteki TR düğmesine dokunun. Teslimat ve ödeme yalnızca Güney Kore içinde geçerlidir.
       </p>
     </div>
   </footer>
@@ -2605,7 +2642,7 @@
        커스텀 버튼으로만 언어를 전환합니다. (기존 기능은 건드리지 않음)
        ============================================================ */
     const LANG_STORAGE_KEY = 'atelier_select_lang';
-    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh-CN'];
+    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh-CN', 'tr'];
     let currentLanguage = 'ko';
     let translateRetryTimer = null;
     let retranslateTimer = null;
@@ -2623,7 +2660,7 @@
       if (!document.getElementById('google_translate_element')) return;
       new google.translate.TranslateElement({
         pageLanguage: 'ko',
-        includedLanguages: 'ko,en,ja,zh-CN',
+        includedLanguages: 'ko,en,ja,zh-CN,tr',
         autoDisplay: false,
         multilanguagePage: true
       }, 'google_translate_element');
