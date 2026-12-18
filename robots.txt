@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://woolim600-a11y.github.io/atelier-select/sitemap.xml

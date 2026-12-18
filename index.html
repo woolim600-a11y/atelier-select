@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER SELECT</title>
+  <meta name="description" content="ATELIER SELECT — 차량, 생필품, 자취생, 식품, 이색템, 초고가 상품을 큐레이션하는 개인 쇼핑몰. 토스 쉐어링크 및 쿠팡파트너스 제휴 상품 추천." />
+  <meta name="keywords" content="ATELIER SELECT, 아틀리에 셀렉트, 큐레이션 쇼핑몰, 자취생 추천템, 생필품 추천, 차량용품, 쿠팡파트너스, 토스 쉐어링크" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://woolim600-a11y.github.io/atelier-select/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ATELIER SELECT" />
+  <meta property="og:description" content="ATELIER SELECT — 차량, 생필품, 자취생, 식품, 이색템, 초고가 상품을 큐레이션하는 개인 쇼핑몰. 토스 쉐어링크 및 쿠팡파트너스 제휴 상품 추천." />
+  <meta property="og:url" content="https://woolim600-a11y.github.io/atelier-select/" />
+  <meta property="og:locale" content="ko_KR" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0E1014;
+      --bg-slate: #15181F;
+      --bg-elevated: #1C2029;
+      --gold: #C8A96E;
+      --gold-bright: #DFC38C;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #E8EAED;
+    }
+    .font-serif-luxury {
+      font-family: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #D2B47A 0%, #B49254 100%);
+      color: #0E1014;
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #DFC38C 0%, #C2A062 100%);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0E1014; }
+    ::-webkit-scrollbar-thumb { background: #2A2F3D; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C8A96E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#C8A96E]/30 selection:text-[#DFC38C]">
+
+  <!-- 상단 네비게이션 -->
+  <header class="sticky top-0 z-30 bg-[#0E1014]/90 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-10 h-10 rounded-lg border border-[#C8A96E]/45 bg-[#15181F] flex items-center justify-center font-serif-luxury text-lg font-bold text-[#C8A96E] shrink-0">
+          A
+        </div>
+        <h1 id="headerStoreName" class="font-serif-luxury font-bold text-lg sm:text-xl tracking-wide text-white truncate">
+          ATELIER SELECT
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.04] text-slate-400 border border-white/10">
+          로컬 모드
+        </span>
+        <span id="adminBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#C8A96E]/10 text-[#DFC38C] border border-[#C8A96E]/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C8A96E] animate-pulse"></span>
+          CURATOR MODE
+        </span>
+        <button id="btnToggleAdmin" type="button" onclick="handleAdminButtonClick()"
+          class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-white/15 bg-[#15181F] hover:border-[#C8A96E]/60 hover:text-[#DFC38C] text-slate-200 transition">
+          관리자 모드
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-7">
+
+    <!-- 상점 공지 및 법적 고지 배너 -->
+    <section class="rounded-xl bg-[#15181F] border border-white/[0.08] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest uppercase text-[#C8A96E]">
+          <span>NOTICE &amp; AFFILIATE DISCLOSURE</span>
+        </div>
+        <p id="storeNoticeText" class="text-sm text-slate-200 leading-relaxed">
+          큐레이션된 상품의 구매 버튼을 누르면 연결된 공식 제휴 판매처 페이지로 이동합니다.
+        </p>
+      </div>
+      <div class="lg:max-w-md shrink-0 rounded-lg bg-[#0E1014]/80 border border-[#C8A96E]/25 px-4 py-3 text-[11px] text-slate-300 leading-relaxed">
+        본 페이지의 상품 링크는 <strong class="text-[#DFC38C] font-semibold">토스 쉐어링크</strong> 및 <strong class="text-[#DFC38C] font-semibold">쿠팡파트너스</strong> 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 당사는 상품을 직접 판매하지 않으며, 주문·결제·배송·환불은 연결된 판매처에서 진행됩니다.
+      </div>
+    </section>
+
+    <!-- 관리자 전용 패널 -->
+    <section id="adminToolbar" class="hidden rounded-xl bg-[#15181F] border border-[#C8A96E]/35 p-5 space-y-4 shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif-luxury text-base sm:text-lg font-bold text-[#DFC38C]">
+            관리자 컨트롤 패널
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            상품 게시·수정, 비밀번호 변경, 기기 지문 등록 및 JSON 데이터 백업/복원을 관리합니다.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openProductFormModal()"
+            class="gold-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition shadow-sm">
+            + 새 상품 등록
+          </button>
+          <button type="button" onclick="registerBiometricCredential()"
+            class="px-3.5 py-2 rounded-lg bg-[#1C2029] hover:bg-[#242935] text-[#DFC38C] text-xs font-semibold border border-[#C8A96E]/35 transition">
+            지문 등록
+          </button>
+          <button type="button" onclick="openStoreSettingsModal()"
+            class="px-3.5 py-2 rounded-lg bg-[#1C2029] hover:bg-[#242935] text-slate-200 text-xs font-semibold border border-white/10 transition">
+            상점·비밀번호 설정
+          </button>
+          <button type="button" onclick="exportBackupData()"
+            class="px-3.5 py-2 rounded-lg bg-[#1C2029] hover:bg-[#242935] text-emerald-300 text-xs font-semibold border border-white/10 transition">
+            백업 저장
+          </button>
+          <label class="px-3.5 py-2 rounded-lg bg-[#1C2029] hover:bg-[#242935] text-amber-300 text-xs font-semibold border border-white/10 transition cursor-pointer">
+            백업 불러오기
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importBackupData(event)" />
+          </label>
+          <button type="button" onclick="logoutAdmin()"
+            class="px-3.5 py-2 rounded-lg bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold border border-rose-800/40 transition">
+            로그아웃
+          </button>
+        </div>
+      </div>
+
+      <div id="biometricStatusBar" class="text-[11px] text-slate-400 border-t border-white/[0.06] pt-3 flex flex-wrap items-center justify-between gap-2">
+        <span id="biometricStatusText">생체인증 상태 확인 중...</span>
+        <span id="dbGuidanceText">※ 여러 기기·주소에서 글을 공유하려면 코드 내 FIREBASE_CONFIG를 입력하세요.</span>
+      </div>
+    </section>
+
+    <!-- 필터 탭 (플랫폼 + 카테고리 + 검색) -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <button type="button" onclick="setPlatformFilter('all')" id="filter-all"
+            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#C8A96E] text-[#0E1014] transition shrink-0">
+            전체 플랫폼
+          </button>
+          <button type="button" onclick="setPlatformFilter('toss')" id="filter-toss"
+            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#15181F] text-slate-300 border border-white/10 hover:border-[#C8A96E]/40 transition shrink-0">
+            토스 쉐어링크
+          </button>
+          <button type="button" onclick="setPlatformFilter('coupang')" id="filter-coupang"
+            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#15181F] text-slate-300 border border-white/10 hover:border-[#C8A96E]/40 transition shrink-0">
+            쿠팡파트너스
+          </button>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <input type="text" id="searchInput" oninput="renderProducts()" placeholder="상품명, 카테고리, 키워드 검색..."
+            class="w-full pl-9 pr-4 py-2 rounded-lg bg-[#15181F] border border-white/10 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E]" />
+          <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 카테고리 필터 바 -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-white/[0.06]">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mr-1 shrink-0">CATEGORY</span>
+        <button type="button" onclick="setCategoryFilter('all')" id="cat-all"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 transition shrink-0">
+          전체
+        </button>
+        <button type="button" onclick="setCategoryFilter('차량')" id="cat-차량"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0">
+          차량
+        </button>
+        <button type="button" onclick="setCategoryFilter('생필품')" id="cat-생필품"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0">
+          생필품
+        </button>
+        <button type="button" onclick="setCategoryFilter('자취생')" id="cat-자취생"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0">
+          자취생
+        </button>
+        <button type="button" onclick="setCategoryFilter('식품')" id="cat-식품"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0">
+          식품
+        </button>
+        <button type="button" onclick="setCategoryFilter('쓸데없는')" id="cat-쓸데없는"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0">
+          쓸데없는
+        </button>
+        <button type="button" onclick="setCategoryFilter('초고가')" id="cat-초고가"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0">
+          초고가
+        </button>
+      </div>
+    </section>
+
+    <!-- 상품 그리드 -->
+    <section id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+    <!-- 빈 상태 -->
+    <div id="emptyState" class="hidden rounded-xl bg-[#15181F] border border-white/[0.08] p-14 text-center space-y-2">
+      <p class="text-slate-300 font-medium">해당 조건에 맞는 상품이 없습니다.</p>
+      <p class="text-xs text-slate-500">다른 카테고리나 필터를 선택하거나 관리자 모드에서 상품을 등록해 보세요.</p>
+    </div>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-white/[0.08] bg-[#0B0D10] mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-2 text-xs text-slate-500">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <span id="footerStoreName" class="font-serif-luxury text-slate-400">© ATELIER SELECT. All rights reserved.</span>
+        <span>토스 쉐어링크 및 쿠팡파트너스 제휴 활동으로 일정액의 수수료를 제공받습니다.</span>
+      </div>
+      <p class="text-[11px] text-slate-600">
+        본 사이트는 제휴 링크 안내 서비스이며, 상품 정보·가격·재고·결제 및 배송 책임은 연결된 각 제휴 판매처에 있습니다.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== 1. 관리자 로그인 모달 (비밀번호 힌트 제거) ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#15181F] border border-white/15 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <div>
+          <h3 class="font-serif-luxury font-bold text-lg text-white">관리자 인증</h3>
+          <p class="text-[11px] text-slate-400">지문인식 또는 비밀번호로 접속하세요.</p>
+        </div>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <button type="button" onclick="loginWithBiometric()"
+        class="w-full py-3 px-4 rounded-xl bg-[#1C2029] hover:bg-[#242935] border border-[#C8A96E]/45 text-[#DFC38C] font-semibold text-sm flex items-center justify-center gap-2.5 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+        </svg>
+        지문으로 인증하기
+      </button>
+
+      <div class="relative flex items-center justify-center">
+        <div class="border-t border-white/10 w-full"></div>
+        <span class="bg-[#15181F] px-3 text-[11px] text-slate-500 uppercase tracking-wider shrink-0">OR PASSWORD</span>
+        <div class="border-t border-white/10 w-full"></div>
+      </div>
+
+      <div class="space-y-3">
+        <input type="password" id="adminPasswordInput" maxlength="20" placeholder="비밀번호 입력"
+          onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+          class="w-full px-4 py-3 rounded-xl bg-[#0E1014] border border-white/15 text-center text-base tracking-widest text-white focus:outline-none focus:border-[#C8A96E]" />
+        <p id="adminLoginError" class="hidden text-xs text-rose-400 text-center font-medium"></p>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('adminLoginModal')" class="flex-1 py-2.5 rounded-xl bg-[#1C2029] text-slate-300 text-sm font-medium hover:bg-[#252A36]">취소</button>
+          <button type="button" onclick="verifyAdminPassword()" class="gold-btn flex-1 py-2.5 rounded-xl text-sm font-bold">비밀번호 로그인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 상품 등록 / 수정 모달 ==================== -->
+  <div id="productFormModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#15181F] border border-white/15 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <h3 id="formModalTitle" class="font-serif-luxury font-bold text-lg text-white">새 상품 등록</h3>
+        <button type="button" onclick="closeModal('productFormModal')" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <form id="productForm" onsubmit="saveProduct(event)" class="space-y-3.5 text-sm">
+        <input type="hidden" id="editProductId" />
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">제휴 플랫폼 *</label>
+            <select id="prodPlatform" required class="w-full px-2.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 text-xs focus:outline-none focus:border-[#C8A96E]">
+              <option value="toss">토스 쉐어링크</option>
+              <option value="coupang">쿠팡파트너스</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">카테고리 *</label>
+            <select id="prodCategory" required class="w-full px-2.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 text-xs focus:outline-none focus:border-[#C8A96E]">
+              <option value="차량">차량</option>
+              <option value="생필품">생필품</option>
+              <option value="자취생">자취생</option>
+              <option value="식품">식품</option>
+              <option value="쓸데없는">쓸데없는</option>
+              <option value="초고가">초고가</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">안내 상태 *</label>
+            <select id="prodStatus" required class="w-full px-2.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 text-xs focus:outline-none focus:border-[#C8A96E]">
+              <option value="안내중">안내중</option>
+              <option value="마감임박">마감임박</option>
+              <option value="종료">종료</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">상품명 *</label>
+          <input type="text" id="prodTitle" required placeholder="예: 차량용 무선 고속 충전 거치대"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">공식 제휴 링크 (URL) *</label>
+          <input type="url" id="prodUrl" required placeholder="https://..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">참고 정가 (선택)</label>
+            <input type="number" id="prodOriginalPrice" min="0" placeholder="예: 89000"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">안내 가격 (원) *</label>
+            <input type="number" id="prodPrice" min="0" required placeholder="예: 64900"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">대표 이미지 (URL 또는 파일 선택)</label>
+          <div class="flex gap-2">
+            <input type="text" id="prodImage" placeholder="https://... 또는 파일 선택"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-[#0E1014] border border-white/15 text-xs text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+            <label class="px-3.5 py-2 rounded-xl bg-[#1C2029] hover:bg-[#252A36] text-slate-200 text-xs font-semibold border border-white/10 cursor-pointer shrink-0 flex items-center">
+              사진 선택
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">큐레이션 요약 설명 *</label>
+          <textarea id="prodDesc" rows="4" required placeholder="주요 특징과 안내 사항을 간략히 작성하세요."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]"></textarea>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('productFormModal')" class="flex-1 py-3 rounded-xl bg-[#1C2029] text-slate-300 font-medium hover:bg-[#252A36]">취소</button>
+          <button type="submit" class="gold-btn flex-1 py-3 rounded-xl font-bold">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 3. 상점 및 비밀번호 설정 모달 ==================== -->
+  <div id="storeSettingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#15181F] border border-white/15 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 my-8">
+      <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <h3 class="font-serif-luxury font-bold text-lg text-white">상점 및 보안 설정</h3>
+        <button type="button" onclick="closeModal('storeSettingsModal')" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">사이트명</label>
+          <input type="text" id="setStoreName" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">상단 공지사항</label>
+          <textarea id="setStoreNotice" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]"></textarea>
+        </div>
+      </div>
+
+      <div class="border-t border-white/[0.08] pt-4 space-y-3 text-sm">
+        <div class="text-xs font-bold text-[#DFC38C] tracking-wide">관리자 비밀번호 변경</div>
+        <input type="password" id="currentPwInput" placeholder="현재 비밀번호 입력"
+          class="w-full px-3.5 py-2 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+        <input type="password" id="newPwInput" placeholder="새 비밀번호 입력 (4자 이상 권장)"
+          class="w-full px-3.5 py-2 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+        <input type="password" id="confirmPwInput" placeholder="새 비밀번호 확인"
+          class="w-full px-3.5 py-2 rounded-xl bg-[#0E1014] border border-white/15 text-slate-100 focus:outline-none focus:border-[#C8A96E]" />
+        <button type="button" onclick="changeAdminPassword()"
+          class="w-full py-2.5 rounded-xl bg-[#1C2029] hover:bg-[#252A36] border border-[#C8A96E]/40 text-[#DFC38C] text-xs font-bold transition">
+          비밀번호 즉시 변경
+        </button>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeModal('storeSettingsModal')" class="flex-1 py-2.5 rounded-xl bg-[#1C2029] text-slate-300 text-sm font-medium hover:bg-[#252A36]">닫기</button>
+        <button type="button" onclick="saveStoreSettings()" class="gold-btn flex-1 py-2.5 rounded-xl text-sm font-bold">상점 정보 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 상품 상세 안내 모달 (상품 구매 단일 버튼) ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#15181F] border border-white/15 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8 max-h-[90dvh] flex flex-col">
+      <div class="relative bg-[#0E1014] aspect-video max-h-72 w-full overflow-hidden shrink-0">
+        <img id="detailImg" src="" alt="상품 이미지" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeModal('detailModal')"
+          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-black text-xl">&times;</button>
+        <div id="detailBadges" class="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="detailDate"></span>
+          <span id="detailPlatformLabel" class="font-semibold text-[#C8A96E]"></span>
+        </div>
+
+        <h3 id="detailTitle" class="text-xl font-bold text-white leading-snug"></h3>
+
+        <div class="flex items-baseline gap-2.5 bg-[#0E1014] px-4 py-3 rounded-xl border border-white/[0.06]">
+          <span id="detailDiscountRate" class="text-base font-extrabold text-[#DFC38C]"></span>
+          <span id="detailPrice" class="text-2xl font-bold text-white"></span>
+          <span id="detailOriginalPrice" class="text-sm text-slate-500 line-through"></span>
+        </div>
+
+        <div id="detailDesc" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line border-t border-white/[0.08] pt-4"></div>
+
+        <div class="rounded-lg bg-[#0E1014]/80 border border-white/[0.08] px-3.5 py-2.5 text-[11px] text-slate-400 leading-relaxed">
+          토스 쉐어링크 및 쿠팡파트너스 제휴 활동의 일환으로 일정 수수료를 제공받습니다. 실제 구매 및 결제는 연결된 제휴 판매처 페이지에서 진행됩니다.
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <a id="detailExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="gold-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+            상품 구매 ↗
+          </a>
+          <button type="button" onclick="closeModal('detailModal')"
+            class="py-3.5 px-5 rounded-xl border border-white/15 bg-[#1C2029] hover:bg-[#252A36] text-slate-200 font-semibold text-sm transition">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (선택 사항: 아래 FIREBASE_CONFIG 입력 시 모든 기기·주소 실시간 동기화) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // 여러 기기/웹사이트 주소에서 게시글을 실시간 공유하려면 본인의 Firebase 설정값을 입력하세요.
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(app);
+        window.__cloudDb = {
+          enabled: true,
+          async saveProduct(item) {
+            await setDoc(doc(db, "products", item.id), { ...item, updatedAt: Date.now() });
+          },
+          async deleteProduct(id) {
+            await deleteDoc(doc(db, "products", id));
+          },
+          async saveConfig(cfg) {
+            await setDoc(doc(db, "settings", "storeConfig"), cfg, { merge: true });
+          }
+        };
+
+        const badge = document.getElementById("syncStatusBadge");
+        if (badge) {
+          badge.textContent = "클라우드 실시간 동기화";
+          badge.className = "hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-700/40";
+        }
+        const guide = document.getElementById("dbGuidanceText");
+        if (guide) guide.textContent = "※ Firebase 클라우드 DB와 실시간 연동 중입니다.";
+
+        onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
+          const list = [];
+          snap.forEach((d) => list.push(d.data()));
+          window.__onCloudProductsUpdated(list);
+        });
+
+        onSnapshot(doc(db, "settings", "storeConfig"), (snap) => {
+          if (snap.exists()) window.__onCloudConfigUpdated(snap.data());
+        });
+      } catch (err) {
+        console.warn("Firebase 연결 실패, 로컬 모드로 동작합니다:", err);
+      }
+    }
+  </script>
+
+  <script>
+    const STORAGE_PRODUCTS = 'atelier_select_products_final_v2';
+    const STORAGE_CONFIG = 'atelier_select_config_final_v2';
+    const STORAGE_SECURITY = 'atelier_select_security_final_v2';
+    const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80';
+
+    let isAdmin = false;
+    let currentFilter = 'all';
+    let currentCategory = 'all';
+
+    const defaultConfig = {
+      name: 'ATELIER SELECT',
+      notice: '큐레이션된 상품의 구매 버튼을 누르면 연결된 공식 제휴 판매처 페이지로 이동합니다.'
+    };
+
+    const defaultSecurity = {
+      passwordHash: null,
+      biometricCredId: null
+    };
+
+    const defaultProducts = [
+      {
+        id: 'item-1',
+        platform: 'toss',
+        category: '차량',
+        status: '안내중',
+        title: '[토스 쉐어링크] 차량용 맥세이프 무선충전 거치대',
+        url: 'https://toss.im',
+        originalPrice: 58000,
+        price: 36900,
+        image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
+        desc: '차량 실내에서 간편하게 거치 및 충전할 수 있도록 구성된 상품 안내입니다.\n• 상세 스펙 및 옵션은 연결된 페이지에서 확인해 주세요.',
+        createdAt: '2026-12-16'
+      },
+      {
+        id: 'item-2',
+        platform: 'coupang',
+        category: '자취생',
+        status: '안내중',
+        title: '[쿠팡파트너스] 원룸 공간활용 접이식 건조대',
+        url: 'https://www.coupang.com',
+        originalPrice: 49000,
+        price: 31800,
+        image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80',
+        desc: '1인 가구 공간 활용에 참고할 수 있는 생활용품 큐레이션입니다.\n• 상세 구성 및 배송 조건은 판매처 페이지를 확인해 주세요.',
+        createdAt: '2026-12-16'
+      },
+      {
+        id: 'item-3',
+        platform: 'toss',
+        category: '식품',
+        status: '안내중',
+        title: '[토스 쉐어링크] 간편 조리 한우 차돌박이 밀키트',
+        url: 'https://toss.im',
+        originalPrice: 24900,
+        price: 16900,
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+        desc: '간편 식사 구성 안내 상품입니다.\n• 원재료 및 보관·유통기한 정보는 제휴 판매처 상세페이지를 참고해 주세요.',
+        createdAt: '2026-12-16'
+      },
+      {
+        id: 'item-4',
+        platform: 'coupang',
+        category: '쓸데없는',
+        status: '마감임박',
+        title: '[쿠팡파트너스] 데스크 포인트 황동 미니 벨',
+        url: 'https://www.coupang.com',
+        originalPrice: 35000,
+        price: 22900,
+        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
+        desc: '책상 위 분위기 전환용 소품 안내입니다.\n• 세부 크기 및 재질 정보는 판매처 페이지를 확인해 주세요.',
+        createdAt: '2026-12-15'
+      },
+      {
+        id: 'item-5',
+        platform: 'toss',
+        category: '초고가',
+        status: '안내중',
+        title: '[토스 쉐어링크] 전자동 에스프레소 머신 플래그십',
+        url: 'https://toss.im',
+        originalPrice: 2890000,
+        price: 2390000,
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+        desc: '고가 커피 머신 큐레이션 안내입니다.\n• 보증 조건 및 상세 사양은 공식 판매처 페이지에서 확인해 주세요.',
+        createdAt: '2026-12-14'
+      }
+    ];
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function sanitizeUrl(url) {
+      const trimmed = String(url ?? '').trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://toss.im';
+    }
+
+    async function hashPassword(pw) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(pw);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    let storeConfig = { ...defaultConfig, ...safeJsonParse(localStorage.getItem(STORAGE_CONFIG), {}) };
+    let products = safeJsonParse(localStorage.getItem(STORAGE_PRODUCTS), defaultProducts);
+    if (!Array.isArray(products)) products = [...defaultProducts];
+    let securityConfig = { ...defaultSecurity, ...safeJsonParse(localStorage.getItem(STORAGE_SECURITY), {}) };
+
+    window.__onCloudProductsUpdated = function(cloudList) {
+      products = cloudList;
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      renderProducts();
+    };
+
+    window.__onCloudConfigUpdated = function(cloudCfg) {
+      storeConfig = { ...defaultConfig, ...cloudCfg };
+      localStorage.setItem(STORAGE_CONFIG, JSON.stringify(storeConfig));
+      applyStoreConfigUI();
+    };
+
+    async function init() {
+      if (!securityConfig.passwordHash) {
+        securityConfig.passwordHash = await hashPassword('0846');
+        saveSecurity();
+      }
+      applyStoreConfigUI();
+      updateBiometricStatusUI();
+      renderProducts();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+      localStorage.setItem(STORAGE_CONFIG, JSON.stringify(storeConfig));
+    }
+
+    function saveSecurity() {
+      localStorage.setItem(STORAGE_SECURITY, JSON.stringify(securityConfig));
+    }
+
+    function applyStoreConfigUI() {
+      document.getElementById('headerStoreName').textContent = storeConfig.name;
+      document.getElementById('storeNoticeText').textContent = storeConfig.notice;
+      document.getElementById('footerStoreName').textContent = `© ${storeConfig.name}. All rights reserved.`;
+    }
+
+    function setPlatformFilter(platform) {
+      currentFilter = platform;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#15181F] text-slate-300 border border-white/10 hover:border-[#C8A96E]/40 transition shrink-0';
+      });
+      const activeBtn = document.getElementById(`filter-${platform}`);
+      if (activeBtn) {
+        activeBtn.className = 'filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#C8A96E] text-[#0E1014] transition shrink-0';
+      }
+      renderProducts();
+    }
+
+    function setCategoryFilter(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#15181F] text-slate-400 border border-white/10 hover:border-[#C8A96E]/40 hover:text-slate-200 transition shrink-0';
+      });
+      const activeBtn = document.getElementById(`cat-${category}`);
+      if (activeBtn) {
+        activeBtn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 text-white border border-white/25 transition shrink-0';
+      }
+      renderProducts();
+    }
+
+    function formatPrice(num) {
+      return Number(num || 0).toLocaleString('ko-KR') + '원';
+    }
+
+    function getCategoryBadgeStyle(category) {
+      if (category === '초고가') return 'bg-[#C8A96E] text-[#0E1014] font-bold';
+      if (category === '쓸데없는') return 'bg-purple-950/90 text-purple-200 border border-purple-400/35 font-semibold';
+      if (category === '식품') return 'bg-emerald-950/90 text-emerald-200 border border-emerald-400/35 font-semibold';
+      return 'bg-[#1C2029]/90 text-slate-200 border border-white/15 font-semibold';
+    }
+
+    function openAffiliateLink(event, rawUrl) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const url = sanitizeUrl(rawUrl);
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = products.filter(item => {
+        const itemCat = item.category || '생필품';
+        const matchPlatform = currentFilter === 'all' || item.platform === currentFilter;
+        const matchCategory = currentCategory === 'all' || itemCat === currentCategory;
+        const matchKeyword = !keyword ||
+          String(item.title || '').toLowerCase().includes(keyword) ||
+          String(item.desc || '').toLowerCase().includes(keyword) ||
+          itemCat.toLowerCase().includes(keyword);
+        return matchPlatform && matchCategory && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const isToss = item.platform === 'toss';
+        const itemCat = item.category || '생필품';
+        const isClosed = item.status === '종료' || item.status === '품절';
+        const safeUrl = escapeAttr(sanitizeUrl(item.url));
+        const safeImg = escapeAttr(item.image || FALLBACK_IMAGE);
+        const safeTitle = escapeAttr(item.title || '');
+
+        const platformBadge = isToss
+          ? `<span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40 backdrop-blur-xs">토스 쉐어링크</span>`
+          : `<span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#0E1014]/85 text-slate-200 border border-white/20 backdrop-blur-xs">쿠팡파트너스</span>`;
+
+        const categoryBadge = `<span class="px-2.5 py-1 rounded text-[11px] backdrop-blur-xs ${getCategoryBadgeStyle(itemCat)}">${escapeAttr(itemCat)}</span>`;
+
+        let statusBadge = '';
+        if (item.status === '마감임박') {
+          statusBadge = `<span class="px-2 py-1 rounded text-[11px] font-bold bg-amber-500/90 text-[#0E1014]">마감임박</span>`;
+        } else if (isClosed) {
+          statusBadge = `<span class="px-2 py-1 rounded text-[11px] font-semibold bg-zinc-800 text-zinc-400 border border-white/10">${escapeAttr(item.status)}</span>`;
+        }
+
+        const hasDiscount = item.originalPrice && Number(item.originalPrice) > Number(item.price);
+        const discountRate = hasDiscount
+          ? Math.round((1 - Number(item.price) / Number(item.originalPrice)) * 100) + '%'
+          : '';
+
+        const adminControls = isAdmin ? `
+          <div class="pt-3.5 mt-3.5 border-t border-dashed border-white/10 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+            <select onchange="quickChangeStatus('${escapeAttr(item.id)}', this.value)"
+              class="text-xs px-2.5 py-1.5 rounded-lg bg-[#0E1014] border border-white/15 text-slate-200">
+              <option value="안내중" ${(item.status === '안내중' || item.status === '판매중') ? 'selected' : ''}>안내중</option>
+              <option value="마감임박" ${item.status === '마감임박' ? 'selected' : ''}>마감임박</option>
+              <option value="종료" ${isClosed ? 'selected' : ''}>종료</option>
+            </select>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="openProductFormModal('${escapeAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#1C2029] hover:bg-[#262C38] text-slate-200 text-xs font-semibold border border-white/10">수정</button>
+              <button type="button" onclick="deleteProduct('${escapeAttr(item.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 text-xs font-semibold border border-rose-800/40">삭제</button>
+            </div>
+          </div>
+        ` : '';
+
+        const linkAction = isClosed
+          ? `<span class="block text-center w-full py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-[#1C2029] text-slate-600 border border-white/5 cursor-not-allowed">안내 종료</span>`
+          : `<button type="button" onclick="openAffiliateLink(event, '${safeUrl}')"
+               class="block text-center w-full py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition gold-btn">
+               상품 구매 ↗
+             </button>`;
+
+        return `
+          <article onclick="openDetailModal('${escapeAttr(item.id)}')"
+            class="group bg-[#15181F] rounded-xl border border-white/[0.08] hover:border-[#C8A96E]/45 overflow-hidden transition duration-300 cursor-pointer flex flex-col">
+            <div class="relative aspect-[16/10] bg-[#0E1014] overflow-hidden">
+              <img src="${safeImg}"
+                alt="${safeTitle}"
+                onerror="this.src='${FALLBACK_IMAGE}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isClosed ? 'grayscale opacity-50' : ''}" />
+              <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                ${platformBadge}
+                ${categoryBadge}
+                ${statusBadge}
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <h3 class="font-bold text-base text-white line-clamp-2 group-hover:text-[#DFC38C] transition">
+                  ${escapeAttr(item.title || '')}
+                </h3>
+                <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  ${escapeAttr(item.desc || '')}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-white/[0.06] space-y-3">
+                <div class="flex items-baseline gap-2">
+                  ${hasDiscount ? `<span class="text-sm font-bold text-[#DFC38C]">${discountRate}</span>` : ''}
+                  <span class="text-lg font-bold text-white">${formatPrice(item.price)}</span>
+                  ${hasDiscount ? `<span class="text-xs text-slate-500 line-through">${formatPrice(item.originalPrice)}</span>` : ''}
+                </div>
+
+                ${linkAction}
+                <p class="text-[10px] text-slate-500 text-center">제휴 수수료 발생 링크 · 판매처에서 결제 진행</p>
+              </div>
+
+              ${adminControls}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdmin) {
+        openProductFormModal();
+      } else {
+        document.getElementById('adminPasswordInput').value = '';
+        document.getElementById('adminLoginError').classList.add('hidden');
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+      }
+    }
+
+    function activateAdminSession() {
+      isAdmin = true;
+      closeModal('adminLoginModal');
+      document.getElementById('adminToolbar').classList.remove('hidden');
+      document.getElementById('adminBadge').classList.remove('hidden');
+      document.getElementById('btnToggleAdmin').textContent = '+ 상품 등록';
+      document.getElementById('btnToggleAdmin').className = 'gold-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition';
+      updateBiometricStatusUI();
+      renderProducts();
+    }
+
+    async function verifyAdminPassword() {
+      const pw = document.getElementById('adminPasswordInput').value;
+      const errEl = document.getElementById('adminLoginError');
+      if (!pw) return;
+      const inputHash = await hashPassword(pw);
+      if (inputHash === securityConfig.passwordHash) {
+        errEl.classList.add('hidden');
+        activateAdminSession();
+      } else {
+        errEl.textContent = '비밀번호가 일치하지 않습니다.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById('adminToolbar').classList.add('hidden');
+      document.getElementById('adminBadge').classList.add('hidden');
+      document.getElementById('btnToggleAdmin').textContent = '관리자 모드';
+      document.getElementById('btnToggleAdmin').className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-white/15 bg-[#15181F] hover:border-[#C8A96E]/60 hover:text-[#DFC38C] text-slate-200 transition';
+      renderProducts();
+    }
+
+    function updateBiometricStatusUI() {
+      const el = document.getElementById('biometricStatusText');
+      if (!el) return;
+      if (!window.PublicKeyCredential) {
+        el.textContent = '현재 브라우저는 WebAuthn 생체인증을 지원하지 않습니다. (비밀번호 로그인 사용 가능)';
+        return;
+      }
+      el.textContent = securityConfig.biometricCredId
+        ? '이 기기에 지문인증이 등록되어 있습니다.'
+        : '아직 이 기기에 지문이 등록되지 않았습니다. [지문 등록] 버튼을 눌러 등록하세요.';
+    }
+
+    function bufToBase64url(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let str = '';
+      for (const b of bytes) str += String.fromCharCode(b);
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64urlToBuf(base64url) {
+      const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = '='.repeat((4 - (base64.length % 4)) % 4);
+      const bin = atob(base64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    async function registerBiometricCredential() {
+      if (!window.PublicKeyCredential) {
+        alert('HTTPS 환경 또는 지원 브라우저에서 이용해 주세요.');
+        return;
+      }
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userId = crypto.getRandomValues(new Uint8Array(16));
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: storeConfig.name || 'ATELIER SELECT' },
+            user: { id: userId, name: 'admin@atelier.local', displayName: 'Store Admin' },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 60000
+          }
+        });
+        if (cred) {
+          securityConfig.biometricCredId = bufToBase64url(cred.rawId);
+          saveSecurity();
+          updateBiometricStatusUI();
+          alert('이 기기에 지문인증이 등록되었습니다.');
+        }
+      } catch {
+        alert('지문 등록이 취소되었거나 현재 환경에서 지원되지 않습니다.');
+      }
+    }
+
+    async function loginWithBiometric() {
+      const errEl = document.getElementById('adminLoginError');
+      if (!window.PublicKeyCredential || !securityConfig.biometricCredId) {
+        errEl.textContent = '등록된 지문 정보가 없습니다. 비밀번호로 로그인 후 [지문 등록]을 먼저 진행해 주세요.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{ type: 'public-key', id: base64urlToBuf(securityConfig.biometricCredId) }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        if (assertion) {
+          errEl.classList.add('hidden');
+          activateAdminSession();
+        }
+      } catch {
+        errEl.textContent = '지문 인증에 실패했거나 취소되었습니다.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function openProductFormModal(productId = null) {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+
+      if (productId) {
+        const target = products.find(p => p.id === productId);
+        if (!target) return;
+        document.getElementById('formModalTitle').textContent = '상품 정보 수정';
+        document.getElementById('editProductId').value = target.id;
+        document.getElementById('prodPlatform').value = target.platform || 'toss';
+        document.getElementById('prodCategory').value = target.category || '생필품';
+        document.getElementById('prodStatus').value =
+          (target.status === '판매중') ? '안내중' : ((target.status === '품절') ? '종료' : (target.status || '안내중'));
+        document.getElementById('prodTitle').value = target.title || '';
+        document.getElementById('prodUrl').value = target.url || '';
+        document.getElementById('prodOriginalPrice').value = target.originalPrice || '';
+        document.getElementById('prodPrice').value = target.price ?? 0;
+        document.getElementById('prodImage').value = target.image || '';
+        document.getElementById('prodDesc').value = target.desc || '';
+      } else {
+        document.getElementById('formModalTitle').textContent = '새 상품 등록';
+        if (currentCategory !== 'all') {
+          document.getElementById('prodCategory').value = currentCategory;
+        }
+      }
+      document.getElementById('productFormModal').classList.remove('hidden');
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById('prodImage').value = canvas.toDataURL('image/jpeg', 0.78);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveProduct(event) {
+      event.preventDefault();
+      const id = document.getElementById('editProductId').value;
+      const existing = id ? products.find(p => p.id === id) : null;
+      const origVal = document.getElementById('prodOriginalPrice').value;
+
+      const data = {
+        id: id || ('item-' + Date.now()),
+        platform: document.getElementById('prodPlatform').value,
+        category: document.getElementById('prodCategory').value,
+        status: document.getElementById('prodStatus').value,
+        title: document.getElementById('prodTitle').value.trim(),
+        url: sanitizeUrl(document.getElementById('prodUrl').value.trim()),
+        originalPrice: origVal !== '' ? Number(origVal) : null,
+        price: Number(document.getElementById('prodPrice').value || 0),
+        image: document.getElementById('prodImage').value.trim(),
+        desc: document.getElementById('prodDesc').value.trim(),
+        createdAt: existing?.createdAt || new Date().toISOString().slice(0, 10)
+      };
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) products[idx] = { ...products[idx], ...data };
+      } else {
+        products.unshift(data);
+      }
+
+      saveData();
+      if (window.__cloudDb?.enabled) {
+        await window.__cloudDb.saveProduct(data);
+      }
+      closeModal('productFormModal');
+      renderProducts();
+    }
+
+    async function quickChangeStatus(id, newStatus) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        products[idx].status = newStatus;
+        saveData();
+        if (window.__cloudDb?.enabled) {
+          await window.__cloudDb.saveProduct(products[idx]);
+        }
+        renderProducts();
+      }
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('이 상품을 삭제하시겠습니까?')) return;
+      products = products.filter(p => p.id !== id);
+      saveData();
+      if (window.__cloudDb?.enabled) {
+        await window.__cloudDb.deleteProduct(id);
+      }
+      renderProducts();
+    }
+
+    function openStoreSettingsModal() {
+      document.getElementById('setStoreName').value = storeConfig.name;
+      document.getElementById('setStoreNotice').value = storeConfig.notice;
+      document.getElementById('currentPwInput').value = '';
+      document.getElementById('newPwInput').value = '';
+      document.getElementById('confirmPwInput').value = '';
+      document.getElementById('storeSettingsModal').classList.remove('hidden');
+    }
+
+    async function saveStoreSettings() {
+      storeConfig.name = document.getElementById('setStoreName').value.trim() || defaultConfig.name;
+      storeConfig.notice = document.getElementById('setStoreNotice').value.trim() || defaultConfig.notice;
+      saveData();
+      if (window.__cloudDb?.enabled) {
+        await window.__cloudDb.saveConfig(storeConfig);
+      }
+      applyStoreConfigUI();
+      alert('상점 정보가 저장되었습니다.');
+    }
+
+    async function changeAdminPassword() {
+      const curPw = document.getElementById('currentPwInput').value;
+      const newPw = document.getElementById('newPwInput').value;
+      const confPw = document.getElementById('confirmPwInput').value;
+
+      if (!curPw || !newPw || !confPw) {
+        alert('현재 비밀번호와 새 비밀번호, 확인란을 모두 입력해 주세요.');
+        return;
+      }
+      if ((await hashPassword(curPw)) !== securityConfig.passwordHash) {
+        alert('현재 비밀번호가 올바르지 않습니다.');
+        return;
+      }
+      if (newPw.length < 4) {
+        alert('새 비밀번호는 4자 이상으로 설정해 주세요.');
+        return;
+      }
+      if (newPw !== confPw) {
+        alert('새 비밀번호와 비밀번호 확인이 일치하지 않습니다.');
+        return;
+      }
+
+      securityConfig.passwordHash = await hashPassword(newPw);
+      saveSecurity();
+      document.getElementById('currentPwInput').value = '';
+      document.getElementById('newPwInput').value = '';
+      document.getElementById('confirmPwInput').value = '';
+      alert('관리자 비밀번호가 성공적으로 변경되었습니다.');
+    }
+
+    function exportBackupData() {
+      const payload = { storeConfig, products, securityConfig, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `atelier-select-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.products)) {
+            products = parsed.products;
+            if (parsed.storeConfig) storeConfig = { ...defaultConfig, ...parsed.storeConfig };
+            if (parsed.securityConfig) securityConfig = { ...defaultSecurity, ...parsed.securityConfig };
+            saveData();
+            saveSecurity();
+            if (window.__cloudDb?.enabled) {
+              await window.__cloudDb.saveConfig(storeConfig);
+              for (const item of products) {
+                await window.__cloudDb.saveProduct(item);
+              }
+            }
+            applyStoreConfigUI();
+            updateBiometricStatusUI();
+            renderProducts();
+            alert('백업 데이터가 복원되었습니다.');
+          } else {
+            alert('유효한 백업 파일이 아닙니다.');
+          }
+        } catch {
+          alert('백업 파일을 불러오는 중 오류가 발생했습니다.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openDetailModal(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      const isToss = item.platform === 'toss';
+      const itemCat = item.category || '생필품';
+      const isClosed = item.status === '종료' || item.status === '품절';
+      document.getElementById('detailImg').src = item.image || FALLBACK_IMAGE;
+      document.getElementById('detailDate').textContent = `등록일 ${item.createdAt || ''}`;
+      document.getElementById('detailPlatformLabel').textContent = `${isToss ? '토스 쉐어링크' : '쿠팡파트너스'} · ${itemCat}`;
+      document.getElementById('detailTitle').textContent = item.title || '';
+      document.getElementById('detailDesc').textContent = item.desc || '';
+
+      const hasDiscount = item.originalPrice && Number(item.originalPrice) > Number(item.price);
+      document.getElementById('detailDiscountRate').textContent = hasDiscount
+        ? Math.round((1 - Number(item.price) / Number(item.originalPrice)) * 100) + '%'
+        : '';
+      document.getElementById('detailPrice').textContent = formatPrice(item.price);
+      document.getElementById('detailOriginalPrice').textContent = hasDiscount ? formatPrice(item.originalPrice) : '';
+
+      const badges = [
+        `<span class="px-2.5 py-1 rounded text-xs font-semibold bg-[#0E1014]/85 text-[#DFC38C] border border-[#C8A96E]/40">${isToss ? '토스 쉐어링크' : '쿠팡파트너스'}</span>`,
+        `<span class="px-2.5 py-1 rounded text-xs ${getCategoryBadgeStyle(itemCat)}">${escapeAttr(itemCat)}</span>`
+      ];
+      if (item.status !== '안내중' && item.status !== '판매중') {
+        badges.push(`<span class="px-2.5 py-1 rounded text-xs font-bold bg-amber-500 text-[#0E1014]">${escapeAttr(item.status)}</span>`);
+      }
+      document.getElementById('detailBadges').innerHTML = badges.join('');
+
+      const extLink = document.getElementById('detailExternalLink');
+      if (isClosed) {
+        extLink.removeAttribute('href');
+        extLink.textContent = '안내 종료';
+        extLink.className = 'flex-1 py-3.5 px-4 rounded-xl bg-[#1C2029] text-slate-600 font-bold text-sm flex items-center justify-center cursor-not-allowed';
+      } else {
+        extLink.href = sanitizeUrl(item.url);
+        extLink.textContent = '상품 구매 ↗';
+        extLink.className = 'gold-btn flex-1 py-3.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2';
+      }
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    init();
+  </script>
+</body>
+</html>
