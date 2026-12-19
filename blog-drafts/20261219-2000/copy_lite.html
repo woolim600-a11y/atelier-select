@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>Blogger 20:00 lite copy</title></head><body><h1>Blogger 20:00 lite copy</h1>
+<p><button id="btn_ko4_work_bonus" onclick="cp('ko4_work_bonus')">ko4_work_bonus HTML 복사</button> <span id="st_ko4_work_bonus"></span></p>
+<p><button id="btn_ko5_child_benefit" onclick="cp('ko5_child_benefit')">ko5_child_benefit HTML 복사</button> <span id="st_ko5_child_benefit"></span></p>
+<p><button id="btn_en1_conforming_loan_limits" onclick="cp('en1_conforming_loan_limits')">en1_conforming_loan_limits HTML 복사</button> <span id="st_en1_conforming_loan_limits"></span></p>
+<p><button id="btn_en2_part_d_2027" onclick="cp('en2_part_d_2027')">en2_part_d_2027 HTML 복사</button> <span id="st_en2_part_d_2027"></span></p>
+<p><button id="btn_en3_state_minimum_wage" onclick="cp('en3_state_minimum_wage')">en3_state_minimum_wage HTML 복사</button> <span id="st_en3_state_minimum_wage"></span></p>
+<p><button id="btn_en4_salt_cap" onclick="cp('en4_salt_cap')">en4_salt_cap HTML 복사</button> <span id="st_en4_salt_cap"></span></p>
+<p><button id="btn_en5_fers_cola" onclick="cp('en5_fers_cola')">en5_fers_cola HTML 복사</button> <span id="st_en5_fers_cola"></span></p>
+<script>
+async function cp(f){const st=document.getElementById('st_'+f);try{const r=await fetch('html/'+f+'.html');if(!r.ok)throw new Error(r.status);const t=await r.text();await navigator.clipboard.writeText(t);st.textContent='복사됨 '+t.length;document.getElementById('btn_'+f).textContent='복사됨!';}catch(e){st.textContent='실패 '+e;}}
+</script></body></html>
