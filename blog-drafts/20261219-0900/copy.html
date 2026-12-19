@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>copy</title>
+<style>body{font:14px system-ui;margin:20px}button{margin:4px;padding:6px 10px}#st{margin-top:12px;font-weight:600}</style>
+</head><body>
+<h3>draft copy</h3>
+<div id="btns"></div>
+<div id="st">ready</div>
+<script>
+const files = ["ko3_minwage","ko4_eomuktang","ko5_creampasta","en1_cola","en2_fsa","en3_marketplace","en4_maoep","en5_yearend"];
+document.getElementById('btns').innerHTML = files.map(f => '<button data-f="'+f+'">'+f+'</button>').join('');
+document.body.addEventListener('click', async (e) => {
+  const f = e.target.dataset.f; if (!f) return;
+  const st = document.getElementById('st');
+  st.textContent = 'fetching ' + f + '...';
+  try {
+    const r = await fetch(f + '.txt', {cache: 'no-store'});
+    const t = await r.text();
+    await navigator.clipboard.writeText(t);
+    st.textContent = f + ' copied (' + t.length + ' chars)';
+  } catch (err) { st.textContent = 'FAIL ' + f + ': ' + err.message; }
+});
+</script>
+</body></html>

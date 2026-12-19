@@ -1,0 +1,114 @@
+<p>Open enrollment for 2027 Marketplace coverage was scheduled to close on January 15, 2027. On December 15, 2026, the Centers for Medicare &amp; Medicaid Services extended it: anyone in a HealthCare.gov state who selects and enrolls in a plan by December 22, 2026 gets coverage starting January 1, 2027, and anyone who enrolls by January 31, 2027 gets coverage starting February 1, 2027. If you already have a 2026 plan and do nothing, you will be automatically re-enrolled into that same plan for January &mdash; whether or not it still fits your doctors, your prescriptions, or your budget.</p>
+<p>That last sentence matters more this year than in any recent year. Premiums rose by double digits for the second year in a row, the enhanced premium tax credits that held down costs from 2021 through 2025 expired on January 1, 2026, and the limit on how much excess credit you must repay was eliminated starting with the 2026 tax year. A passive renewal now carries three separate risks: a higher sticker price, a smaller credit, and a repayment bill in early 2027 that no longer has a ceiling.</p>
+<p>This guide is built around the two dates that actually decide your coverage in HealthCare.gov states &mdash; December 22, 2026 and January 31, 2027 &mdash; plus the income and documentation work that determines what you pay. Every figure below comes from CMS, HealthCare.gov, or the IRS revenue procedure that sets the 2027 credit formula; the sources and the date checked are listed at the end.</p>
+
+<blockquote style="border-left:4px solid #c9a227; background:#faf7ef; padding:10px 16px; margin:16px 0;">
+<p><strong>Three-line summary</strong></p>
+<ul>
+<li><strong>Deadlines:</strong> December 22, 2026 for coverage that starts January 1, 2027; January 31, 2027 for coverage that starts February 1, 2027 (HealthCare.gov states; the cutoff times are 5:00 a.m. Eastern on the following day).</li>
+<li><strong>Money:</strong> enhanced premium tax credits expired at the end of 2025, so 2027 credits follow the standard ACA formula and stop at 400% of the federal poverty line; the 2027 required contribution for a benchmark plan tops out at 10.22% of household income.</li>
+<li><strong>Risk:</strong> repayment of excess advance credit is no longer capped for tax years beginning in 2026, so an income estimate that turns out too low becomes a bill at filing time.</li>
+</ul>
+</blockquote>
+
+<h2>1. The 2027 enrollment calendar, and why the dates moved</h2>
+<p>The 2027 plan year opened on November 1, 2026. CMS published a fact sheet on October 30, 2026 stating that the HealthCare.gov open enrollment period would run through January 15, 2027. Then, on December 15, 2026, CMS issued an enrollment alert extending both of the practical cutoffs, after brokers, insurers, and consumer groups reported that new identity verification requirements were stopping people from finishing applications.</p>
+<table style="border-collapse:collapse; width:100%;" border="1">
+<caption>2027 Marketplace coverage dates for HealthCare.gov states, as extended December 15, 2026</caption>
+<thead>
+<tr><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Date</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">What it decides</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Source</th></tr>
+</thead>
+<tbody>
+<tr><td>November 1, 2026</td><td>Open enrollment for 2027 began; coverage can start as early as January 1, 2027</td><td>CMS fact sheet, Oct. 30, 2026; HealthCare.gov</td></tr>
+<tr><td><strong>December 22, 2026</strong> (5:00 a.m. ET Dec. 23)</td><td>Last day to select and enroll for coverage effective January 1, 2027</td><td>CMS enrollment alert, Dec. 15, 2026</td></tr>
+<tr><td>January 1, 2027</td><td>Coverage starts for everyone who enrolled by December 22 and pays the first premium; automatic re-enrollment also takes effect for current enrollees who made no active selection</td><td>HealthCare.gov</td></tr>
+<tr><td><strong>January 31, 2027</strong> (5:00 a.m. ET Feb. 1)</td><td>Last day to enroll or change plans for coverage effective February 1, 2027 &mdash; the final cutoff of the 2027 open enrollment period</td><td>CMS enrollment alert, Dec. 15, 2026</td></tr>
+<tr><td>After January 31, 2027</td><td>Enrollment only through a Special Enrollment Period (marriage, birth, move, loss of other coverage, and similar events)</td><td>HealthCare.gov</td></tr>
+</tbody>
+</table>
+<p>The extension applies to the 29 states that use the federal marketplace. States that run their own exchanges set their own dates, and several of them were already more generous than the federal calendar. If you live in a state-based marketplace, confirm the closing date on that state's site rather than relying on the federal one. The HealthCare.gov deadline page still displays its original January 15 bullet in the body text while its banner carries the December 22 reminder, so read the alert rather than the older list.</p>
+
+<h2>2. What is different in the 2027 premium tax credit</h2>
+<p>The premium tax credit is calculated from your household income as a percentage of the federal poverty line for your family size. For 2027, the IRS published the applicable percentage table in Revenue Procedure 2026-26: the share of income a benchmark silver plan may cost you rises with income and ends at 10.22%. The same revenue procedure sets the required contribution percentage for testing whether employer coverage is affordable at 10.22% for 2027.</p>
+<table style="border-collapse:collapse; width:100%;" border="1">
+<caption>2027 applicable percentage table used to calculate the premium tax credit (Rev. Proc. 2026-26)</caption>
+<thead>
+<tr><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Household income as % of federal poverty line</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Initial percentage</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Final percentage</th></tr>
+</thead>
+<tbody>
+<tr><td>Less than 133%</td><td>2.15%</td><td>2.15%</td></tr>
+<tr><td>At least 133% but less than 150%</td><td>3.23%</td><td>4.30%</td></tr>
+<tr><td>At least 150% but less than 200%</td><td>4.30%</td><td>6.78%</td></tr>
+<tr><td>At least 200% but less than 250%</td><td>6.78%</td><td>8.66%</td></tr>
+<tr><td>At least 250% but less than 300%</td><td>8.66%</td><td>10.22%</td></tr>
+<tr><td>At least 300% but not more than 400%</td><td>10.22%</td><td>10.22%</td></tr>
+</tbody>
+</table>
+<p>Two consequences follow from that table. First, eligibility for the credit ends above 400% of the federal poverty line, the standard ACA limit that returned when the enhanced credits expired. A household that crosses that line mid-year loses the credit rather than paying a higher percentage, which is a cliff rather than a slope. Second, between 300% and 400% of the poverty line the credit shrinks quickly, so a raise, a bonus, or a second job can change the January premium far more than the extra income adds.</p>
+<p>Premiums themselves are also higher. KFF's analysis of 2027 rate filings found finalized benchmark silver premiums rising about 13% nationally on average, and about 11% in HealthCare.gov states, after a 26% national increase the year before. CMS, for its part, reports that more than 75% of HealthCare.gov shoppers will still have access to a plan at or below $50 a month after tax credits. Both statements can be true at once: the subsidy holds most enrollees' net cost down, while people whose income sits above the credit range absorb the full increase.</p>
+
+<h2>3. Why doing nothing on December 22 is a decision</h2>
+<p>Automatic re-enrollment is convenient, and for some households it is exactly right. CMS notes that current enrollees who do not make an active plan selection by December 22 will be re-enrolled in their existing coverage effective January 1, 2027. The problem is that the plan being renewed is last year's choice, priced with this year's rate increase and last year's subsidy rules.</p>
+<p>Three checks are worth the ten minutes:</p>
+<ul>
+<li><strong>Did your plan's premium change relative to the benchmark?</strong> A plan that was the cheapest silver option in 2026 can fall behind a competitor in 2027 even if both raised prices, because rate increases differ by insurer and by metal level.</li>
+<li><strong>Is your doctor and pharmacy still in the network?</strong> Networks are fixed per plan year. A plan that covered your specialist in 2026 is not obliged to keep that provider for 2027, and a mid-year change usually means starting over with a new referral.</li>
+<li><strong>Is your drug list the same?</strong> Formularies are reissued each year with tier changes and prior authorization rules. If you take a maintenance drug, check it by name and dose on the plan's 2027 formulary before you let the plan renew itself.</li>
+</ul>
+<p>If any of those answers has changed, an active selection before December 22 costs nothing and protects your January 1 start date. If you are happy with the plan, an active selection still has one benefit: it documents that you chose the plan rather than drifting into it, which makes the paper trail simpler when you reconcile the credit a year later.</p>
+
+<h2>4. Estimate income carefully &mdash; the repayment cap is gone</h2>
+<p>Advance premium tax credits are paid to your insurer monthly based on the income you project. At filing time, the marketplace sends you Form 1095-A and you reconcile the advance payments against the credit you actually qualified for on Form 8962. If your income came in higher than projected, you received too much credit and repay the difference.</p>
+<p>Until recently, that repayment was capped for households below 400% of the poverty line. For tax years beginning in 2026 &mdash; which is the return you file in early 2027 &mdash; that cap no longer applies under the budget reconciliation law that took effect in 2025. Two practical implications follow. A self-employed household that guesses its income low now carries an uncapped liability, and anyone whose income is variable should update the marketplace application during the year rather than waiting until December. Updating the application mid-year adjusts the advance payment for the remaining months and shrinks the surprise.</p>
+<p>Contributions to a health savings account or a traditional IRA lower modified adjusted gross income and can therefore raise a credit, but only for people enrolled in an HSA-eligible plan in the case of the HSA, and only up to the annual limit in either case. Treat that as a planning tool in November and December, not a repair you can attempt in April.</p>
+
+<h2>5. Identity verification: the new step that is slowing enrollments</h2>
+<p>The reason the deadlines moved is documentation. HealthCare.gov now runs identity proofing before an application can be finished. If proofing fails twice and the Experian help desk cannot verify you, the account is routed to a document upload, and review takes about 7 to 10 days according to HealthCare.gov. Enrolling on January 30 with an identity review that finishes on February 9 does not produce February coverage.</p>
+<p>Keep three things in mind:</p>
+<ul>
+<li><strong>Upload early, and upload the right document.</strong> A state driver's license, a U.S. passport, a permanent resident card, or a government or military ID is accepted. With none of those, HealthCare.gov lists combinations such as a birth certificate with a Social Security card.</li>
+<li><strong>Watch the document deadlines after you enroll.</strong> HealthCare.gov gives 90 days to confirm information that does not match its records, such as household income, 95 days to confirm citizenship or immigration status, and 30 days to confirm a loss-of-coverage Special Enrollment Period. Missing them can reduce or end your savings.</li>
+<li><strong>Do not assume a pending review blocks coverage.</strong> If the marketplace accepts your enrollment, pay the first premium; the premium is what binds coverage, and a document review running in parallel is a separate process.</li>
+</ul>
+
+<h2>6. If January 31 passes</h2>
+<p>After the open enrollment period closes, the marketplace accepts new applications only through a Special Enrollment Period. Qualifying events include marriage, birth or adoption, moving to a new coverage area, losing other minimum essential coverage, and changes in immigration status. A Special Enrollment Period generally runs 60 days from the event, and the enrollment must be for a plan in the new area or situation. Wanting a different deductible is not a qualifying event.</p>
+<p>One exception is worth knowing. If your household income for the year ends up below 100% of the federal poverty line and your state has not expanded Medicaid, you may still be able to enroll through the marketplace, because the credit rules treat you as eligible in that specific situation. The application will tell you which path applies.</p>
+
+<h2>7. Before you close the browser: a six-item checklist</h2>
+<ol>
+<li>Confirm your state's deadline on its own marketplace site if you are not in a HealthCare.gov state.</li>
+<li>Log in, open the 2027 application, and check that your household size, address, and income projection match what you expect to earn in 2027.</li>
+<li>Compare at least the two cheapest silver plans by total annual cost, not by monthly premium alone &mdash; deductible plus expected copays plus premium.</li>
+<li>Verify each prescription on the 2027 formulary and each regular provider in the 2027 network.</li>
+<li>If you enroll after December 22, plan for a February 1 start and arrange any needed care or prescription bridge for January.</li>
+<li>Save the confirmation, the plan's summary of benefits, and the eligibility notice. You will need them when Form 1095-A arrives.</li>
+</ol>
+
+<h2>8. Frequently asked questions</h2>
+<p><strong>Is the 2027 open enrollment deadline January 15 or January 31?</strong></p>
+<p>January 31, 2027, for HealthCare.gov states. CMS extended the period on December 15, 2026 from the original January 15 close. The December 22, 2026 cutoff decides whether coverage starts January 1 or February 1, and the January 31 cutoff decides whether you can enroll at all for 2027 outside a Special Enrollment Period.</p>
+<p><strong>I did nothing. Did I lose coverage?</strong></p>
+<p>Not necessarily. Current enrollees who make no active selection by December 22 are automatically re-enrolled effective January 1, 2027. You keep coverage, but you also keep the plan's 2027 price and 2027 network, whether or not they suit you.</p>
+<p><strong>Why did my premium jump even though I did not change plans?</strong></p>
+<p>Two forces combine: the insurer's 2027 rate increase, which averaged 11% for benchmark silver plans in HealthCare.gov states, and the end of the enhanced premium tax credits that expired on January 1, 2026. If your income is above 400% of the federal poverty line, no credit applies at all.</p>
+<p><strong>Do I have to repay an overpayment?</strong></p>
+<p>Yes, and without the old cap for tax years beginning in 2026. The excess advance credit is reconciled on Form 8962 with your return and reported on Form 1095-A. That is why updating your projected income during the year is worth the effort.</p>
+<p><strong>Can I enroll in a plan outside my state's marketplace and still get the credit?</strong></p>
+<p>No. The premium tax credit is available only for a plan enrolled in through the marketplace that serves your area. A plan bought directly from an insurer or through a broker outside the marketplace is not eligible for the credit.</p>
+<p><strong>What if my identity verification is still pending on January 31?</strong></p>
+<p>Submit the documents and complete the enrollment if the system lets you, then pay the first premium. Identity review is handled separately from plan selection, and HealthCare.gov advises uploading as soon as the notice appears, because review takes about a week to ten days.</p>
+
+<h2>9. Sources and date checked</h2>
+<ul>
+<li>HealthCare.gov, dates and deadlines for Marketplace coverage (page checked 2026-12-19; banner carries the December 22 extension): https://www.healthcare.gov/quick-guide/dates-and-deadlines/</li>
+<li>CMS, Plan Year 2027 Marketplace Plans and Prices Fact Sheet (Oct. 30, 2026): https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0</li>
+<li>CMS, ALERT: Extension to Enroll Consumers in 2027 Coverage (Dec. 15, 2026): https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295</li>
+<li>IRS, Rev. Proc. 2026-26, applicable percentage table for taxable years beginning in 2027: https://www.irs.gov/pub/irs-drop/rp-26-26.pdf</li>
+<li>HealthCare.gov, how to verify your identity (document list and review time): https://www.healthcare.gov/help/how-to-verify-identity/</li>
+<li>HealthCare.gov, required documents and deadlines (90, 95 and 30 days): https://www.healthcare.gov/verify-information/documents-and-deadlines/</li>
+<li>KFF, 9 Things to Watch for the 2027 ACA Open Enrollment Period (Nov. 6, 2026): https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/</li>
+<li>Congressional Research Service, Health Insurance Premium Tax Credit and Cost-Sharing Reductions (400% FPL eligibility and the 2026 expiration of temporary changes): https://www.congress.gov/crs_external_products/R/PDF/R44425/R44425.33.pdf</li>
+<li>KFF Health News, Trump Administration Extends Obamacare Enrollment After Complaints About New ID Requirements (Dec. 16, 2026): https://kffhealthnews.org/insurance/obamacare-aca-marketplace-deadlines-extended-open-enrollment-new-identity-rules/</li>
+</ul>
+<p><em>Checked on 2026-12-19. Marketplace deadlines and credit rules change with legislation and agency guidance; confirm your own dates and figures in your Marketplace account before enrolling. This article is general information, not tax or insurance advice.</em></p>

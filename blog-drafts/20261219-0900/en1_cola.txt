@@ -1,0 +1,83 @@
+<p>Social Security benefits rise 3.6% for 2027. The increase applies to benefits for December 2026, which are paid in January 2027, and it follows the same Cost-of-Living Adjustment, or COLA, for Supplemental Security Income. The Social Security Administration estimates the average retirement benefit goes up by about $75 a month, affecting roughly 72 million Social Security recipients. At the same time, the standard Medicare Part B premium rises $6.50 to $209.40 a month and the annual Part B deductible rises $9 to $292, both of which are usually taken out of the same benefit check.</p>
+<p>That combination is what most beneficiaries actually feel: a 3.6% raise on one line and a higher Medicare deduction on the other. Whether the net check goes up depends on the size of the benefit and on which income-related charges apply. The figures below come from the Social Security Administration's 2027 cost-of-living notice, published October 26, 2026, and the Centers for Medicare &amp; Medicaid Services fact sheet released November 17, 2026.</p>
+<h2>What the 3.6% COLA changes in January</h2>
+<p>The COLA is applied to Social Security benefits under Title II and to federal SSI payments under Title XVI. Recipients who were eligible for benefits before 2027 see the increase starting with their December 2026 benefit, payable in January 2027. Someone first eligible in 2027 does not receive the 3.6% increase on top of the initial benefit calculation.</p>
+<p>Because January 1 is a holiday, the January 2027 SSI payment is issued on December 31, 2026. About 7.3 million people receive SSI, and the 2027 maximum federal payment amounts reflect the same 3.6% adjustment:</p>
+<table style="border-collapse:collapse; width:100%;" border="1">
+<thead><tr><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">SSI payment category</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Maximum monthly amount in 2027</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 8px;">Eligible individual</td><td style="padding:6px 8px;">$1,029</td></tr>
+<tr><td style="padding:6px 8px;">Eligible individual with an eligible spouse</td><td style="padding:6px 8px;">$1,544</td></tr>
+<tr><td style="padding:6px 8px;">Essential person</td><td style="padding:6px 8px;">$516</td></tr>
+</tbody></table>
+<p>The COLA also flows through to several smaller programs: the special benefit for certain World War II veterans under Title VIII is $771.75 for 2027, the student earned income exclusion for SSI is $2,500 a month with a yearly cap of $10,080, and the representative payee fee limit is $59 a month, or $110 a month in certain disability cases involving an alcoholism or drug addiction condition.</p>
+<h2>How the COLA was calculated</h2>
+<p>The number is not set by Congress each year. Under the Social Security Act, the COLA equals the percentage increase in the Consumer Price Index for Urban Wage Earners and Clerical Workers, known as CPI-W, from the average of the third quarter of the last year a COLA took effect to the average of the third quarter of the current year. The result is rounded to the nearest tenth of one percent.</p>
+<p>For 2027 the base quarter was the third quarter of 2025, when the CPI-W averaged 317.265. The third quarter of 2026 averaged 328.746. The math is (328.746 − 317.265) ÷ 317.265 × 100, which comes to 3.6%. The monthly CPI-W readings behind the averages were 316.349 for July, 317.306 for August and 318.139 for September in 2025, and 327.104 for July, 328.481 for August and 330.654 for September in 2026.</p>
+<p>The law also includes a safety valve: if the asset reserves of the OASI and DI trust funds were below 20% of annual program cost, the benefit increase could be limited to growth in the national average wage index. For 2026 the OASDI fund ratio was 151.3%, so that cap did not come into play.</p>
+<h2>Medicare costs rising alongside the COLA</h2>
+<p>The Part B premium for 2027 is $209.40 a month, up from $202.90 in 2026. CMS attributes the increase mainly to projected growth in healthcare spending. The standard premium is the amount charged to beneficiaries whose modified adjusted gross income is at or below $112,000 for individuals or $224,000 for married couples filing jointly.</p>
+<p>Medicare Part A covers inpatient hospital stays, skilled nursing facilities and hospice, and most people do not pay a premium for it because they or their spouse have at least 40 quarters of Medicare-covered employment. The deductible and coinsurance amounts they owe when they use Part A care also rise for 2027.</p>
+<table style="border-collapse:collapse; width:100%;" border="1">
+<thead><tr><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Medicare cost-sharing item</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">2026</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">2027</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Change</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 8px;">Part B standard monthly premium</td><td style="padding:6px 8px;">$202.90</td><td style="padding:6px 8px;">$209.40</td><td style="padding:6px 8px;">+$6.50</td></tr>
+<tr><td style="padding:6px 8px;">Part B annual deductible</td><td style="padding:6px 8px;">$283</td><td style="padding:6px 8px;">$292</td><td style="padding:6px 8px;">+$9</td></tr>
+<tr><td style="padding:6px 8px;">Part A inpatient hospital deductible</td><td style="padding:6px 8px;">$1,736</td><td style="padding:6px 8px;">$1,776</td><td style="padding:6px 8px;">+$40</td></tr>
+<tr><td style="padding:6px 8px;">Part A daily coinsurance, days 61–90</td><td style="padding:6px 8px;">$434</td><td style="padding:6px 8px;">$444</td><td style="padding:6px 8px;">+$10</td></tr>
+<tr><td style="padding:6px 8px;">Part A lifetime reserve days, per day</td><td style="padding:6px 8px;">$868</td><td style="padding:6px 8px;">$888</td><td style="padding:6px 8px;">+$20</td></tr>
+<tr><td style="padding:6px 8px;">Skilled nursing facility coinsurance, days 21–100</td><td style="padding:6px 8px;">$217</td><td style="padding:6px 8px;">$222</td><td style="padding:6px 8px;">+$5</td></tr>
+<tr><td style="padding:6px 8px;">Part A buy-in premium, 30–39 quarters</td><td style="padding:6px 8px;">$311</td><td style="padding:6px 8px;">$328</td><td style="padding:6px 8px;">+$17</td></tr>
+<tr><td style="padding:6px 8px;">Part A full premium, fewer than 30 quarters</td><td style="padding:6px 8px;">$565</td><td style="padding:6px 8px;">$597</td><td style="padding:6px 8px;">+$32</td></tr>
+</tbody></table>
+<p>There is one Part B exception worth knowing about: people whose Medicare coverage ended 36 months after a kidney transplant and who lack other coverage can keep Part B coverage for immunosuppressive drugs. The standard premium for that coverage is $125.70 a month for 2027.</p>
+<h2>The IRMAA brackets for higher-income beneficiaries</h2>
+<p>Beneficiaries with higher income pay an income-related monthly adjustment amount, called IRMAA, on top of the standard Part B premium. CMS says these adjustments affect roughly 9% of people with Part B. The adjustment is based on modified adjusted gross income from a federal tax return, generally the return from two years earlier.</p>
+<table style="border-collapse:collapse; width:100%;" border="1">
+<thead><tr><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Individual MAGI</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Joint MAGI</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Part B IRMAA</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Total monthly Part B premium</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 8px;">$112,000 or less</td><td style="padding:6px 8px;">$224,000 or less</td><td style="padding:6px 8px;">$0.00</td><td style="padding:6px 8px;">$209.40</td></tr>
+<tr><td style="padding:6px 8px;">$112,001–$141,000</td><td style="padding:6px 8px;">$224,001–$282,000</td><td style="padding:6px 8px;">$83.70</td><td style="padding:6px 8px;">$293.10</td></tr>
+<tr><td style="padding:6px 8px;">$141,001–$177,000</td><td style="padding:6px 8px;">$282,001–$354,000</td><td style="padding:6px 8px;">$209.40</td><td style="padding:6px 8px;">$418.80</td></tr>
+<tr><td style="padding:6px 8px;">$177,001–$212,000</td><td style="padding:6px 8px;">$354,001–$424,000</td><td style="padding:6px 8px;">$335.00</td><td style="padding:6px 8px;">$544.40</td></tr>
+<tr><td style="padding:6px 8px;">$212,001–$499,999</td><td style="padding:6px 8px;">$424,001–$749,999</td><td style="padding:6px 8px;">$460.60</td><td style="padding:6px 8px;">$670.00</td></tr>
+<tr><td style="padding:6px 8px;">$500,000 or more</td><td style="padding:6px 8px;">$750,000 or more</td><td style="padding:6px 8px;">$502.40</td><td style="padding:6px 8px;">$711.80</td></tr>
+</tbody></table>
+<p>Married beneficiaries who lived with a spouse at any time during the year but file separate tax returns face a different schedule: a total Part B premium of $209.40 if MAGI is $112,000 or less, $670.00 if it is more than $112,000 and less than $388,000, and $711.80 at $388,000 or more.</p>
+<p>Part D prescription drug plans have their own income-related surcharges, separate from the plan premium itself. For 2027 the monthly Part D adjustment is $15.40 for individual MAGI between $112,001 and $141,000 ($224,001–$282,000 joint), $39.70 in the next bracket, $64.00 in the third, $88.30 for individual income between $212,000 and $500,000, and $96.40 at $500,000 or more for individuals or $750,000 or more for joint filers. The amounts are withheld from the Social Security check or paid directly to Medicare, depending on how the beneficiary pays the Part D premium.</p>
+<h2>Other 2027 figures tied to the 2025 average wage index</h2>
+<p>The COLA is not the only number that updates each fall. The Social Security Administration also uses the national average wage index for 2025, which is $72,800.33, to set several program parameters for 2027.</p>
+<table style="border-collapse:collapse; width:100%;" border="1">
+<thead><tr><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">Program parameter</th><th style="background:#1e3a5f; color:#fff; padding:6px 8px;">2027 amount</th></tr></thead>
+<tbody>
+<tr><td style="padding:6px 8px;">OASDI contribution and benefit base (wage base)</td><td style="padding:6px 8px;">$192,300</td></tr>
+<tr><td style="padding:6px 8px;">Retirement earnings test exempt amount, under normal retirement age</td><td style="padding:6px 8px;">$2,130 per month</td></tr>
+<tr><td style="padding:6px 8px;">Retirement earnings test exempt amount, year attaining normal retirement age</td><td style="padding:6px 8px;">$5,660 per month</td></tr>
+<tr><td style="padding:6px 8px;">Earnings needed for one quarter of coverage</td><td style="padding:6px 8px;">$1,970</td></tr>
+<tr><td style="padding:6px 8px;">Substantial gainful activity, non-blind</td><td style="padding:6px 8px;">$1,770 per month</td></tr>
+<tr><td style="padding:6px 8px;">Substantial gainful activity, statutorily blind</td><td style="padding:6px 8px;">$2,950 per month</td></tr>
+<tr><td style="padding:6px 8px;">Trial work period earnings threshold</td><td style="padding:6px 8px;">$1,270 per month</td></tr>
+<tr><td style="padding:6px 8px;">Primary insurance amount bend points for 2027 eligibility</td><td style="padding:6px 8px;">$1,340 and $8,077</td></tr>
+</tbody></table>
+<p>The wage base of $192,300 is the ceiling on wages subject to Social Security payroll tax in 2027. The earnings test applies to beneficiaries who collect benefits before reaching normal retirement age while still working: above the exempt amount, benefits are temporarily withheld at a set rate. The trial work period threshold matters mostly to people receiving disability benefits who are testing whether they can return to work.</p>
+<h2>What to check before the January payment</h2>
+<p>Beneficiaries do not need to apply for the COLA; it is applied automatically. The practical steps are about verifying the numbers and catching mistakes early.</p>
+<p>Check the benefit amount shown in your my Social Security account or on the annual COLA notice and compare it with what actually arrives in January. Subtract the Part B premium to see the net increase. If the premium withheld looks higher than the table above, the difference is likely IRMAA, which is tied to an earlier tax return.</p>
+<p>If income has dropped because of a life-changing event such as retirement, the death of a spouse, marriage, divorce or the loss of a job, the Social Security Administration can reconsider the IRMAA based on more recent income. Contacting the agency before the year starts is easier than asking for a refund later.</p>
+<p>Beneficiaries who also receive SSI should watch the payment date rather than the calendar: the January 2027 payment arrives on December 31, 2026, so the first payment of the new year looks to come a day early.</p>
+<p>People who work while collecting benefits should compare expected 2027 earnings with the $2,130 or $5,660 monthly exempt amount. Going over the limit does not make benefits disappear permanently; the withheld amount is generally restored once the beneficiary reaches normal retirement age.</p>
+<h2>Frequently asked questions</h2>
+<p><strong>Do I need to do anything to get the 3.6% COLA?</strong></p>
+<p>No. The cost-of-living adjustment is automatic for people already receiving Social Security or SSI benefits. You only need to verify that the new amount and any Medicare deduction shown on your notice match your records.</p>
+<p><strong>When will I see the increase?</strong></p>
+<p>For Social Security retirement and disability benefits, the increase applies to the December 2026 benefit, which is paid in January 2027. For SSI, the higher federal payment takes effect for January 2027 but is paid on December 31, 2026 because January 1 is a holiday.</p>
+<p><strong>Will the higher Part B premium cancel out the raise?</strong></p>
+<p>Not usually for the average beneficiary. The Social Security Administration puts the average retirement benefit increase at about $75 a month, while the standard Part B premium rises $6.50. The net gain is smaller than the headline 3.6%, and beneficiaries with IRMAA or higher Part D adjustments see a different result. The $75 figure is an average; the exact change depends on your own benefit amount.</p>
+<p><strong>Why is my Part B premium higher than $209.40?</strong></p>
+<p>Because of IRMAA. If your modified adjusted gross income exceeded $112,000 as an individual or $224,000 as a joint filer, you pay an income-related adjustment on top of the standard premium. The surcharge affects about 9% of Part B enrollees.</p>
+<p><strong>Does the COLA affect the wage base and earnings test too?</strong></p>
+<p>Those numbers change every year, but they are tied to the national average wage index, not the CPI-W. The 2025 index of $72,800.33 produced a 2027 wage base of $192,300 and monthly earnings test exempt amounts of $2,130 and $5,660.</p>
+<p><strong>How is the COLA calculated?</strong></p>
+<p>It is the percentage increase in the CPI-W average for the third quarter of the current year over the third quarter of the last year a COLA was applied, rounded to the nearest 0.1%. For 2027, the third-quarter average rose from 317.265 to 328.746, producing 3.6%.</p>
+<h2>Sources</h2>
+<ul style="margin:10px 0; padding-left:22px;"><li>Social Security Administration, Cost-of-Living Increase and Other Determinations for 2027 (Federal Register, October 26, 2026): https://www.federalregister.gov/documents/2026/10/26/2026-21796/cost-of-living-increase-and-other-determinations-for-2027</li><li>Social Security Administration notice, GovInfo PDF: https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf</li><li>Centers for Medicare &amp; Medicaid Services, 2027 Medicare Parts A &amp; B Premiums and Deductibles: https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles</li><li>CMS, Medicare Part B Monthly Actuarial Rates, Premium Rates, and Annual Deductible for 2027 (Federal Register, November 19, 2026): https://www.federalregister.gov/documents/full_text/html/2026/11/19/2026-23601.html</li><li>CNBC, Social Security announces 3.6% COLA for 2027: https://www.cnbc.com/2026/10/14/social-security-cola-2027.html</li></ul>
