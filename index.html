@@ -2364,6 +2364,12 @@
       return item.isViral === true || item.source === 'shorts' || item.source === 'reels' || item.viralBadge === 'HOT';
     }
 
+    /* 📌 최상단 고정 상품 (isPinned: true) — HOT 상품보다도 먼저, 전체 목록 맨 위 1번 자리에 고정 */
+    function isPinnedProduct(item) {
+      if (!item) return false;
+      return item.isPinned === true;
+    }
+
     function getHotBadgeHtml(item) {
       if (!isViralProduct(item)) return '';
       return `<span class="absolute top-2.5 left-2.5 z-10 bg-red-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-md shadow-md tracking-wider" aria-label="쇼츠·릴스 화제 상품 HOT">HOT</span>`;
@@ -2523,9 +2529,12 @@
           .map(x => x.item);
       }
 
-      // 🔥 HOT(쇼츠·릴스 화제) 상품 선순위 정렬 — 항상 최상단에 배치.
-      // 페이지네이션(slice) 전에 적용하며, 안정 정렬이므로 HOT 그룹 내부와 비HOT 그룹 내부의 기존 순서(최신순/검색 점수순)는 그대로 유지된다.
-      filtered = filtered.slice().sort((a, b) => isViralProduct(b) - isViralProduct(a));
+      // 📌 최상단 고정(isPinned) → 🔥 HOT(쇼츠·릴스 화제) 상품 선순위 정렬 — 항상 최상단에 배치.
+      // 페이지네이션(slice) 전에 적용하며, 안정 정렬이므로 같은 그룹 내부의 기존 순서(최신순/검색 점수순)는 그대로 유지된다.
+      filtered = filtered.slice().sort((a, b) =>
+        (Number(isPinnedProduct(b)) - Number(isPinnedProduct(a))) ||
+        (isViralProduct(b) - isViralProduct(a))
+      );
 
       const infoEl = document.getElementById('searchResultInfo');
       if (infoEl) {
