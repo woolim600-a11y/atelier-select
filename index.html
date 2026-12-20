@@ -1406,8 +1406,28 @@
       </div>
     </section>
 
+    <!-- 메인 탭 전환 (상품 / 구매인증) -->
+    <nav id="mainTabs" role="tablist" aria-label="메인 메뉴" class="scroll-mt-28 flex items-center gap-2 rounded-xl bg-[#15181F] border border-white/[0.08] p-1.5">
+      <button type="button" role="tab" id="tabBtnProducts" aria-controls="tabPanelProducts" aria-selected="true" onclick="switchMainTab('products')"
+        class="main-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-bold bg-gradient-to-br from-[#DFC38C] to-[#B49254] text-[#0E1014] transition">
+        🛍️ 상품
+      </button>
+      <button type="button" role="tab" id="tabBtnProofs" aria-controls="tabPanelProofs" aria-selected="false" onclick="switchMainTab('proofs')"
+        class="main-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#1C2029] text-slate-300 hover:text-[#DFC38C] border border-white/10 transition">
+        📸 구매인증
+      </button>
+    </nav>
+
+    <div id="tabPanelProducts" role="tabpanel" aria-labelledby="tabBtnProducts" class="space-y-7">
+
+      <!-- 📣 배너 광고칸 (확장형 슬라이더 — AD_BANNERS 배열에 계속 추가) -->
+      <section id="bannerSlot" data-layout-part="banner" aria-label="광고 배너" class="space-y-2">
+        <div id="bannerViewport"></div>
+        <div id="bannerNav" class="hidden items-center justify-center gap-1.5"></div>
+      </section>
+
     <!-- 🔍 상품명 검색 + 플랫폼 필터 -->
-    <section class="rounded-xl bg-[#15181F] border border-[#C8A96E]/25 p-4 sm:p-5 space-y-3">
+    <section id="searchSection" data-layout-part="search" class="rounded-xl bg-[#15181F] border border-[#C8A96E]/25 p-4 sm:p-5 space-y-3">
       <label for="searchInput" class="block text-[11px] font-semibold tracking-widest uppercase text-[#C8A96E]">SEARCH</label>
       <div class="relative">
         <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1437,19 +1457,8 @@
       </div>
     </section>
 
-    <!-- 🔥 카테고리별 인기 TOP 10 (10개 카테고리 대표 상품 1개씩) -->
-    <section id="top10Section" aria-labelledby="top10Title" class="space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
-        <div>
-          <h2 id="top10Title" class="font-serif-luxury text-lg sm:text-xl font-bold text-white">🔥 카테고리별 인기 TOP 10</h2>
-          <p class="text-xs text-slate-400 mt-1">10개 카테고리에서 가장 주목받는 대표 상품을 1개씩 모았습니다. 카드를 누르면 상세 안내가 열립니다.</p>
-        </div>
-      </div>
-      <div id="top10Grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
-    </section>
-
     <!-- 카테고리 필터 바 (전체 + 10개 카테고리) -->
-    <section class="space-y-2">
+    <section id="categorySection" data-layout-part="category" class="space-y-2">
       <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
         <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mr-1 shrink-0">CATEGORY</span>
         <button type="button" onclick="setCategoryFilter('all')" id="cat-all"
@@ -1499,6 +1508,17 @@
       </div>
     </section>
 
+    <!-- 🔥 카테고리별 인기 TOP 10 (10개 카테고리 대표 상품 1개씩) -->
+    <section id="top10Section" aria-labelledby="top10Title" class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1">
+        <div>
+          <h2 id="top10Title" class="font-serif-luxury text-lg sm:text-xl font-bold text-white">🔥 카테고리별 인기 TOP 10</h2>
+          <p class="text-xs text-slate-400 mt-1">10개 카테고리에서 가장 주목받는 대표 상품을 1개씩 모았습니다. 카드를 누르면 상세 안내가 열립니다.</p>
+        </div>
+      </div>
+      <div id="top10Grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
+
     <!-- 상품 그리드 -->
     <section id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-mt-24"></section>
 
@@ -1509,6 +1529,104 @@
     <div id="emptyState" class="hidden rounded-xl bg-[#15181F] border border-white/[0.08] p-14 text-center space-y-2">
       <p class="text-slate-300 font-medium">해당 조건에 맞는 상품이 없습니다.</p>
       <p class="text-xs text-slate-500">다른 카테고리나 필터를 선택하거나 관리자 모드에서 상품을 등록해 보세요.</p>
+    </div>
+
+    </div><!-- /tabPanelProducts -->
+
+    <!-- ==================== 구매인증 탭 ==================== -->
+    <div id="tabPanelProofs" role="tabpanel" aria-labelledby="tabBtnProofs" class="hidden space-y-7">
+
+      <!-- 구매인증 이벤트 안내 -->
+      <section class="rounded-xl bg-gradient-to-br from-[#1F1A10] via-[#15181F] to-[#15181F] border border-[#C8A96E]/45 p-5 sm:p-6 space-y-3">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest uppercase text-[#C8A96E]">
+          <span>PURCHASE PROOF</span>
+        </div>
+        <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold text-white">📸 구매인증 게시판</h2>
+        <p class="text-sm sm:text-base text-[#F3E7CE] leading-relaxed">
+          구매인증글을 남기시면 매주 추첨을 통해 구매금액 상관없이 커피 기프티콘을 증정합니다.
+        </p>
+        <ul class="text-xs text-slate-400 space-y-1 leading-relaxed">
+          <li>• 구매내역 스크린샷 첨부 필수 · 후기 30자 이상(공백 제외) 작성 필수</li>
+          <li>• 이메일은 당첨 연락에만 사용되며 화면에는 <strong class="text-[#DFC38C] font-semibold">ab***@domain.com</strong> 형태로 마스킹 표시됩니다.</li>
+          <li>• 댓글은 본인 이메일을 입력해야 등록할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <!-- 구매인증 글 작성 -->
+      <section class="rounded-xl bg-[#15181F] border border-[#C8A96E]/25 p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-serif-luxury text-lg font-bold text-white">구매인증 글 작성</h3>
+          <span class="text-[11px] text-slate-500">* 표시는 필수 항목입니다</span>
+        </div>
+        <form id="proofForm" onsubmit="submitPurchaseProof(event)" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label for="proofNick" class="block text-xs font-semibold text-slate-300">닉네임 <span class="text-rose-400">*</span></label>
+              <input type="text" id="proofNick" maxlength="20" autocomplete="nickname" placeholder="2~20자 닉네임"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1014] border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E] focus:ring-2 focus:ring-[#C8A96E]/25 transition" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="proofEmail" class="block text-xs font-semibold text-slate-300">당첨 연락용 이메일 <span class="text-rose-400">*</span></label>
+              <input type="email" id="proofEmail" maxlength="254" autocomplete="email" placeholder="name@email.com"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1014] border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E] focus:ring-2 focus:ring-[#C8A96E]/25 transition" />
+              <p class="text-[11px] text-slate-500">화면에는 <strong class="text-slate-400">ab***@domain.com</strong> 형태로 마스킹되어 표시됩니다.</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="proofProduct" class="block text-xs font-semibold text-slate-300">구매 상품명 <span class="text-slate-500 font-normal">(선택)</span></label>
+            <input type="text" id="proofProduct" maxlength="100" list="proofProductList" placeholder="예: MH-Zeta 한손 게이밍 키보드"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-[#0E1014] border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E] focus:ring-2 focus:ring-[#C8A96E]/25 transition" />
+            <datalist id="proofProductList"></datalist>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="proofImageInput" class="block text-xs font-semibold text-slate-300">구매내역 스크린샷 <span class="text-rose-400">*</span></label>
+            <input type="file" id="proofImageInput" accept="image/*" onchange="handleProofImageSelect(event)"
+              class="block w-full text-sm text-slate-300 file:mr-3 file:px-4 file:py-2.5 file:rounded-lg file:border-0 file:bg-[#C8A96E] file:text-[#0E1014] file:font-bold file:text-xs file:cursor-pointer rounded-lg bg-[#0E1014] border border-white/15 cursor-pointer" />
+            <p id="proofImageStatus" class="text-[11px] text-slate-500">JPG·PNG 등 이미지 파일 · 자동 리사이즈/JPEG 압축으로 저장됩니다(최대 350KB).</p>
+            <div id="proofImagePreviewWrap" class="hidden rounded-lg border border-[#C8A96E]/30 bg-[#0E1014] p-3 space-y-2">
+              <img id="proofImagePreview" alt="첨부한 구매내역 스크린샷 미리보기" class="max-h-64 w-auto mx-auto rounded-md border border-white/10" />
+              <div class="flex items-center justify-between gap-2">
+                <span id="proofImageMeta" class="text-[11px] text-emerald-300"></span>
+                <button type="button" onclick="clearProofImage()" class="px-3 py-1.5 rounded-lg bg-[#1C2029] hover:bg-[#252A36] text-slate-300 text-[11px] font-semibold border border-white/10">첨부 삭제</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="proofReview" class="block text-xs font-semibold text-slate-300">후기 <span class="text-rose-400">*</span></label>
+              <span id="proofReviewCounter" class="text-[11px] font-semibold text-slate-400">0 / 30자 (공백 제외)</span>
+            </div>
+            <textarea id="proofReview" rows="5" maxlength="2000" oninput="updateProofReviewCounter()" placeholder="구매한 상품의 솔직한 후기를 30자 이상 작성해 주세요."
+              class="w-full px-3.5 py-3 rounded-lg bg-[#0E1014] border border-white/15 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E] focus:ring-2 focus:ring-[#C8A96E]/25 transition resize-y"></textarea>
+          </div>
+
+          <p id="proofFormError" role="alert" class="hidden rounded-lg bg-rose-950/50 border border-rose-800/50 px-3.5 py-2.5 text-xs font-semibold text-rose-300"></p>
+          <div class="flex justify-end">
+            <button type="submit" id="proofSubmitBtn" class="gold-btn w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold transition">구매인증 등록하기</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 구매인증 글 목록 -->
+      <section class="space-y-3">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <h3 class="font-serif-luxury text-lg font-bold text-white">구매인증 글 목록</h3>
+            <p class="text-xs text-slate-400 mt-0.5">후기와 스크린샷을 확인하고 댓글로 참여해 보세요.</p>
+          </div>
+          <span id="proofCount" class="text-xs font-semibold text-[#DFC38C]"></span>
+        </div>
+        <p id="proofListStatus" class="text-xs text-slate-400">구매인증 글을 불러오는 중...</p>
+        <div id="proofList" class="space-y-4"></div>
+        <div id="proofEmpty" class="hidden rounded-xl bg-[#15181F] border border-white/[0.08] p-10 text-center space-y-1.5">
+          <p class="text-slate-300 text-sm font-medium">아직 등록된 구매인증 글이 없습니다.</p>
+          <p class="text-xs text-slate-500">첫 번째 구매인증을 남기고 커피 기프티콘 추첨에 참여해 보세요!</p>
+        </div>
+      </section>
+
     </div>
 
   </main>
@@ -1793,6 +1911,43 @@
           },
           async saveConfig(cfg) {
             await setDoc(doc(db, "settings", "storeConfig"), cfg, { merge: true });
+          }
+        };
+
+        // 구매인증 게시판 (purchase_proofs + 댓글 하위 컬렉션) — 읽기/생성만 허용
+        window.__cloudProofs = {
+          enabled: true,
+          async createProof(data) {
+            const ref = doc(collection(db, "purchase_proofs"));
+            await setDoc(ref, data);
+            return ref.id;
+          },
+          async createComment(proofId, data) {
+            const ref = doc(collection(db, "purchase_proofs", proofId, "comments"));
+            await setDoc(ref, data);
+            return ref.id;
+          },
+          subscribeProofs(callback) {
+            return onSnapshot(
+              query(collection(db, "purchase_proofs"), orderBy("createdAt", "desc")),
+              (snap) => {
+                const list = [];
+                snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                callback(list);
+              },
+              (err) => callback(null, err)
+            );
+          },
+          subscribeComments(proofId, callback) {
+            return onSnapshot(
+              query(collection(db, "purchase_proofs", proofId, "comments"), orderBy("createdAt", "asc")),
+              (snap) => {
+                const list = [];
+                snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                callback(list);
+              },
+              (err) => callback(null, err)
+            );
           }
         };
 
@@ -2219,6 +2374,7 @@
       renderTop10();
       renderProducts();
       refreshStructuredData();
+      renderProofProductDatalist();
       if (pendingDeepLinkItemId) {
         const targetId = pendingDeepLinkItemId;
         if (products.some(p => p.id === targetId)) {
@@ -2247,6 +2403,9 @@
       updateBiometricStatusUI();
       renderTop10();
       updateSearchClearBtn();
+      renderBannerSlot();
+      updateProofReviewCounter();
+      renderProofProductDatalist();
       applyUrlParams();
       refreshStructuredData();
 
@@ -2418,6 +2577,7 @@
       const rawCat = getQueryParam('cat');
       const rawQ = getQueryParam('q');
       const rawItem = getQueryParam('item');
+      const rawTab = getQueryParam('tab');
 
       if (rawQ) {
         const input = document.getElementById('searchInput');
@@ -2432,6 +2592,10 @@
         }
       }
       renderProducts();
+
+      if (rawTab === 'proofs') {
+        switchMainTab('proofs', { skipScroll: true });
+      }
 
       if (rawItem) {
         const targetId = rawItem.trim();
@@ -2808,6 +2972,595 @@
 
       renderPagination(filtered.length);
       scheduleRetranslate();
+    }
+
+    /* ============================================================
+       📣 상단 배너 광고칸 — 확장형 슬라이더 (AD_BANNERS 배열에 계속 추가)
+       ============================================================ */
+    const AD_BANNERS = [
+      {
+        id: 'coffee-gift-event',
+        icon: '☕',
+        badge: '🎁 EVENT',
+        text: '구매인증글을 남기시면 매주 추첨을 통해 구매금액 상관없이 커피 기프티콘을 증정합니다',
+        cta: '구매인증 남기러 가기 →',
+        action: { type: 'tab', tab: 'proofs' }
+      }
+      // 배너 추가 예시 — 배열에 항목을 더 넣으면 자동으로 슬라이더·점 표시가 켜집니다.
+      // { id: 'banner-2', icon: '📣', badge: 'NOTICE', text: '새 배너 문구', cta: '보러 가기 →', action: { type: 'tab', tab: 'products' } }
+      // { id: 'banner-3', icon: '🔗', badge: 'TIP', text: '외부 링크 배너', cta: '열기 →', action: { type: 'url', url: 'https://atelierselect.shop/' } }
+    ];
+    let currentMainTab = 'products';
+    let adBannerIndex = 0;
+    let adBannerTimer = null;
+
+    // 외부(관리자 콘솔 등)에서 배너를 한 번에 교체할 수 있는 확장 훅
+    window.setAdBanners = function(banners) {
+      if (!Array.isArray(banners) || banners.length === 0) return;
+      AD_BANNERS.length = 0;
+      banners.forEach(b => { if (b && b.id && b.text) AD_BANNERS.push(b); });
+      if (!AD_BANNERS.length) return;
+      adBannerIndex = 0;
+      renderBannerSlot();
+    };
+
+    function stopAdBannerAutoRotate() {
+      if (adBannerTimer) { clearInterval(adBannerTimer); adBannerTimer = null; }
+    }
+
+    function startAdBannerAutoRotate() {
+      stopAdBannerAutoRotate();
+      if (AD_BANNERS.length < 2) return;
+      adBannerTimer = setInterval(() => {
+        adBannerIndex = (adBannerIndex + 1) % AD_BANNERS.length;
+        renderBannerSlot();
+      }, 5000);
+    }
+
+    function goToAdBanner(index) {
+      if (!AD_BANNERS.length) return;
+      adBannerIndex = ((index % AD_BANNERS.length) + AD_BANNERS.length) % AD_BANNERS.length;
+      renderBannerSlot();
+      startAdBannerAutoRotate();
+    }
+
+    function handleBannerClick(id) {
+      const b = AD_BANNERS.find(x => x.id === id) || AD_BANNERS[adBannerIndex] || AD_BANNERS[0];
+      if (!b) return;
+      const action = b.action || {};
+      if (action.type === 'tab' && (action.tab === 'proofs' || action.tab === 'products')) {
+        switchMainTab(action.tab);
+      } else if (action.type === 'url' && action.url) {
+        window.open(sanitizeUrl(action.url), '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function renderBannerSlot() {
+      const viewport = document.getElementById('bannerViewport');
+      const nav = document.getElementById('bannerNav');
+      if (!viewport) return;
+      if (!AD_BANNERS.length) {
+        viewport.innerHTML = '';
+        if (nav) { nav.classList.add('hidden'); nav.classList.remove('flex'); }
+        stopAdBannerAutoRotate();
+        return;
+      }
+      adBannerIndex = ((adBannerIndex % AD_BANNERS.length) + AD_BANNERS.length) % AD_BANNERS.length;
+      const b = AD_BANNERS[adBannerIndex];
+      viewport.innerHTML = `
+        <button type="button" id="bannerSlide-${escapeAttr(b.id)}" data-banner-id="${escapeAttr(b.id)}" data-banner-tab="${escapeAttr((b.action && b.action.tab) || '')}" onclick="handleBannerClick('${escapeAttr(b.id)}')"
+          aria-label="${escapeAttr((b.badge ? b.badge + ' ' : '') + (b.text || ''))}"
+          class="group w-full text-left rounded-xl border border-[#C8A96E]/55 bg-gradient-to-r from-[#1F1A10] via-[#171A21] to-[#1F1A10] hover:border-[#DFC38C] px-4 sm:px-6 py-4 sm:py-5 flex items-center gap-3 sm:gap-4 cursor-pointer transition">
+          <span class="shrink-0 inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-[#C8A96E]/15 border border-[#C8A96E]/40 text-xl">${escapeAttr(b.icon || '☕')}</span>
+          <span class="min-w-0 flex-1 block space-y-1">
+            <span class="block text-[10.5px] font-bold tracking-widest text-[#C8A96E]">${escapeAttr(b.badge || 'NOTICE')}</span>
+            <span class="block text-sm sm:text-base font-bold text-white leading-snug">${escapeAttr(b.text || '')}</span>
+          </span>
+          <span class="shrink-0 hidden sm:inline-flex items-center gap-1 px-3.5 py-2 rounded-lg gold-btn text-xs font-bold whitespace-nowrap">${escapeAttr(b.cta || '자세히 보기')}</span>
+        </button>`;
+      if (nav) {
+        if (AD_BANNERS.length > 1) {
+          nav.classList.remove('hidden');
+          nav.classList.add('flex');
+          nav.innerHTML = AD_BANNERS.map((x, i) => `<button type="button" onclick="goToAdBanner(${i})" aria-label="배너 ${i + 1} 보기" aria-current="${i === adBannerIndex ? 'true' : 'false'}" class="h-2.5 rounded-full transition ${i === adBannerIndex ? 'w-6 bg-[#DFC38C]' : 'w-2.5 bg-slate-600 hover:bg-slate-400'}"></button>`).join('');
+          startAdBannerAutoRotate();
+        } else {
+          nav.classList.add('hidden');
+          nav.classList.remove('flex');
+          nav.innerHTML = '';
+          stopAdBannerAutoRotate();
+        }
+      }
+      scheduleRetranslate();
+    }
+
+    /* ============================================================
+       메인 탭 전환 (상품 / 구매인증)
+       ============================================================ */
+    function paintMainTabs() {
+      const productsBtn = document.getElementById('tabBtnProducts');
+      const proofsBtn = document.getElementById('tabBtnProofs');
+      const activeCls = 'main-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-bold bg-gradient-to-br from-[#DFC38C] to-[#B49254] text-[#0E1014] transition';
+      const idleCls = 'main-tab-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#1C2029] text-slate-300 hover:text-[#DFC38C] border border-white/10 transition';
+      if (productsBtn) {
+        productsBtn.className = currentMainTab === 'products' ? activeCls : idleCls;
+        productsBtn.setAttribute('aria-selected', currentMainTab === 'products' ? 'true' : 'false');
+      }
+      if (proofsBtn) {
+        proofsBtn.className = currentMainTab === 'proofs' ? activeCls : idleCls;
+        proofsBtn.setAttribute('aria-selected', currentMainTab === 'proofs' ? 'true' : 'false');
+      }
+    }
+
+    function switchMainTab(tab, options = {}) {
+      currentMainTab = tab === 'proofs' ? 'proofs' : 'products';
+      const isProofs = currentMainTab === 'proofs';
+      const productsPanel = document.getElementById('tabPanelProducts');
+      const proofsPanel = document.getElementById('tabPanelProofs');
+      if (productsPanel) productsPanel.classList.toggle('hidden', isProofs);
+      if (proofsPanel) proofsPanel.classList.toggle('hidden', !isProofs);
+      paintMainTabs();
+      try {
+        const url = new URL(window.location.href);
+        if (isProofs) url.searchParams.set('tab', 'proofs');
+        else url.searchParams.delete('tab');
+        const next = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+        window.history.replaceState(null, '', next);
+      } catch { /* 주소 변경 불가 시 무시 */ }
+      if (isProofs) initProofsBoard();
+      if (!options.skipScroll) {
+        const tabs = document.getElementById('mainTabs');
+        if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      scheduleRetranslate();
+    }
+
+    /* ============================================================
+       📸 구매인증 게시판 (Firestore purchase_proofs + comments)
+       - 무료 운영: 스크린샷은 Canvas 리사이즈·JPEG 압축 Data URL(<350KB)로 저장
+       - 후기 공백 제외 30자 이상, 스크린샷 필수, 댓글은 이메일 필수
+       ============================================================ */
+    const PROOF_MAX_IMAGE_CHARS = 350000; // Data URL 길이 < 350KB
+    const PROOF_EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    const proofCommentsMap = new Map();     // proofId -> comments[]
+    const proofCommentUnsubs = new Map();   // proofId -> unsubscribe fn
+    let purchaseProofs = [];
+    let proofBoardStarted = false;
+    let proofBoardRetryCount = 0;
+    let proofImageDataUrl = '';
+    let proofImageProcessing = false;
+
+    /* --- 비속어 검열 (PLAYGROUND 금칙어 수준: 한글·로마자·영문·CJK + 우회 표기) --- */
+    const PROOF_BLOCK_KO = [
+      '시발', '씨발', '시이발', '씨이발', '씨봉', '시봉', '씹', '좆', '좃', '존나', '졸라', '개새끼', '새끼', '병신', '지랄', '닥쳐', '미친놈', '미친년',
+      '자위', '야동', '포르노', '섹스', '음란', '변태', '강간', '보지', '자지', '창녀', '매춘', '걸레', '딸딸이', '오르가즘', '애널', '음경', '질싸', '썅', 'ㅅㅂ', 'ㅂㅅ', 'ㄲㅈ', 'ㅈㄹ'
+    ];
+    const PROOF_BLOCK_ROMA = [
+      'sibal', 'ssibal', 'sibbal', 'shibal', 'ssib', 'byungsin', 'byeongsin', 'byungshin', 'jiral', 'jilal', 'jonna', 'jolla',
+      'gaesaekki', 'saekki', 'dakchyeo', 'michin', 'yadong', 'seksu', 'sekkusu', 'byeontae', 'ganggan', 'changnyeo', 'ttaltari', 'anael', 'eumgyeong', 'jilssa'
+    ];
+    const PROOF_BLOCK_EN = [
+      'fuck', 'fucks', 'fucked', 'fucker', 'fucking', 'fuk', 'fuq', 'phuck', 'fack',
+      'shit', 'shits', 'shitty', 'bitch', 'bitches', 'cunt', 'cunts', 'asshole', 'assholes', 'dick', 'dicks', 'pussy', 'pussies',
+      'whore', 'whores', 'slut', 'sluts', 'rape', 'raped', 'raping', 'rapes', 'porn', 'porno', 'pornografia', 'sex', 'sexy', 'sexo', 'sexe',
+      'nigger', 'nigga', 'faggot', 'bastard', 'horny', 'boob', 'boobs', 'penis', 'vagina', 'jizz', 'milf', 'xxx', 'anal', 'cum', 'cumshot', 'dildo',
+      'puta', 'mierda', 'joder', 'cabron', 'pendejo', 'zorra', 'violacion',
+      'putain', 'merde', 'connard', 'salope', 'baiser', 'baise', 'pute', 'encule'
+    ];
+    const PROOF_BLOCK_CJK = [
+      'うんこ', 'ちんこ', 'まんこ', 'おっぱい', 'せっくす', 'エロ', 'アダルト', 'レイプ',
+      '操你', '妈的', '傻逼', '色情', '做爱', '性爱', '婊子', '妓女', '强奸', '淫乱'
+    ];
+    const PROOF_HANGUL_CHO = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+    const PROOF_HANGUL_JUNG = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+    const PROOF_HANGUL_JONG = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'p', 'l', 'l', 'l', 'p', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 't', 'p', 't', ''];
+    const PROOF_JAMO_MAP = { 'ㄱ': 'g', 'ㄲ': 'kk', 'ㄴ': 'n', 'ㄷ': 'd', 'ㄸ': 'tt', 'ㄹ': 'r', 'ㅁ': 'm', 'ㅂ': 'b', 'ㅃ': 'pp', 'ㅅ': 's', 'ㅆ': 'ss', 'ㅇ': '', 'ㅈ': 'j', 'ㅉ': 'jj', 'ㅊ': 'ch', 'ㅋ': 'k', 'ㅌ': 't', 'ㅍ': 'p', 'ㅎ': 'h', 'ㅏ': 'a', 'ㅐ': 'ae', 'ㅑ': 'ya', 'ㅒ': 'yae', 'ㅓ': 'eo', 'ㅔ': 'e', 'ㅕ': 'yeo', 'ㅖ': 'ye', 'ㅗ': 'o', 'ㅘ': 'wa', 'ㅙ': 'wae', 'ㅚ': 'oe', 'ㅛ': 'yo', 'ㅜ': 'u', 'ㅝ': 'wo', 'ㅞ': 'we', 'ㅟ': 'wi', 'ㅠ': 'yu', 'ㅡ': 'eu', 'ㅢ': 'ui', 'ㅣ': 'i' };
+    const PROOF_EN_SET = {};
+    PROOF_BLOCK_EN.forEach(w => { PROOF_EN_SET[w] = 1; });
+
+    function proofStripInvisible(s) {
+      return String(s == null ? '' : s).normalize('NFKC').toLowerCase()
+        .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD\u180E]/g, '');
+    }
+    function proofCollapseRep(s) { return String(s).replace(/(.)\1+/g, '$1'); }
+    function proofHangulForms(raw) {
+      let ko = '', roma = '';
+      for (let i = 0; i < raw.length; i++) {
+        const c = raw.charCodeAt(i);
+        if (c >= 0xAC00 && c <= 0xD7A3) {
+          ko += raw.charAt(i);
+          const s = c - 0xAC00;
+          roma += PROOF_HANGUL_CHO[Math.floor(s / 588)] + PROOF_HANGUL_JUNG[Math.floor((s % 588) / 28)] + PROOF_HANGUL_JONG[s % 28];
+        } else if (c >= 0x3131 && c <= 0x318E) {
+          ko += raw.charAt(i);
+          const j = PROOF_JAMO_MAP[raw.charAt(i)];
+          roma += (j == null ? '' : j);
+        }
+      }
+      return { ko, roma };
+    }
+    function proofLeet(s) {
+      return s.replace(/[0@$!]/g, c => ({ '0': 'o', '@': 'a', '$': 's', '!': 'i' })[c])
+        .replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/8/g, 'b');
+    }
+    function proofTokens(s) {
+      const t = s.replace(/[^a-z]+/g, ' ').trim();
+      return t ? t.split(/\s+/) : [];
+    }
+    function isCleanText(v) {
+      const raw = proofStripInvisible(v).trim();
+      if (!raw) return true;
+      const hf = proofHangulForms(raw);
+      const ko = hf.ko, koC = proofCollapseRep(ko), roma = hf.roma, romaC = proofCollapseRep(roma);
+      for (let i = 0; i < PROOF_BLOCK_KO.length; i++) {
+        const wk = PROOF_BLOCK_KO[i];
+        if (wk && (ko.indexOf(wk) !== -1 || koC.indexOf(wk) !== -1)) return false;
+      }
+      for (let i = 0; i < PROOF_BLOCK_ROMA.length; i++) {
+        const wr = PROOF_BLOCK_ROMA[i];
+        if (wr && (roma.indexOf(wr) !== -1 || romaC.indexOf(wr) !== -1)) return false;
+      }
+      const nospace = raw.replace(/\s+/g, '');
+      for (let i = 0; i < PROOF_BLOCK_CJK.length; i++) {
+        if (nospace.indexOf(PROOF_BLOCK_CJK[i]) !== -1) return false;
+      }
+      const all = proofTokens(raw).concat(proofTokens(proofLeet(raw)))
+        .concat(proofTokens(raw.replace(/[0@$!]/g, '')));
+      for (let i = 0; i < all.length; i++) {
+        const tok = all[i], tokC = proofCollapseRep(tok);
+        if (PROOF_EN_SET[tok] || PROOF_EN_SET[tokC]) return false;
+        if (PROOF_BLOCK_ROMA.indexOf(tok) !== -1 || PROOF_BLOCK_ROMA.indexOf(tokC) !== -1) return false;
+      }
+      const joined = proofTokens(raw).join(''), joinedL = proofTokens(proofLeet(raw)).join('');
+      if (PROOF_BLOCK_ROMA.indexOf(joined) !== -1 || PROOF_BLOCK_ROMA.indexOf(proofCollapseRep(joined)) !== -1 || PROOF_BLOCK_ROMA.indexOf(joinedL) !== -1) return false;
+      return true;
+    }
+
+    /* --- 이메일 검증·마스킹 --- */
+    function isValidEmail(v) {
+      const s = String(v || '').trim();
+      return s.length > 0 && s.length <= 254 && PROOF_EMAIL_RE.test(s);
+    }
+    function maskEmail(email) {
+      const s = String(email || '').trim();
+      const at = s.indexOf('@');
+      if (at < 1) return '';
+      const localChars = Array.from(s.slice(0, at));
+      const domain = s.slice(at + 1);
+      const head = localChars.slice(0, Math.min(2, localChars.length)).join('');
+      return head + '***@' + domain;
+    }
+    function formatProofDate(ts) {
+      const d = new Date(Number(ts));
+      if (isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+    function countProofReviewChars(text) {
+      return Array.from(String(text || '').replace(/\s+/g, '')).length;
+    }
+    function updateProofReviewCounter() {
+      const ta = document.getElementById('proofReview');
+      const counter = document.getElementById('proofReviewCounter');
+      if (!ta || !counter) return;
+      const len = countProofReviewChars(ta.value);
+      counter.textContent = `${len} / 30자 (공백 제외)`;
+      counter.className = len >= 30 ? 'text-[11px] font-semibold text-emerald-300' : 'text-[11px] font-semibold text-slate-400';
+    }
+    function showProofFormError(message) {
+      const el = document.getElementById('proofFormError');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+    function hideProofFormError() {
+      const el = document.getElementById('proofFormError');
+      if (el) el.classList.add('hidden');
+    }
+    function setProofListStatus(text) {
+      const el = document.getElementById('proofListStatus');
+      if (!el) return;
+      el.textContent = text || '';
+      el.classList.toggle('hidden', !text);
+    }
+    function renderProofProductDatalist() {
+      const dl = document.getElementById('proofProductList');
+      if (!dl) return;
+      dl.innerHTML = (products || []).slice(0, 200).map(p => `<option value="${escapeAttr(p.title || '')}"></option>`).join('');
+    }
+
+    /* --- 스크린샷: Canvas 리사이즈 + JPEG 압축 (<350KB Data URL) --- */
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = () => reject(new Error('file-read-failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+    function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('image-load-failed'));
+        img.src = src;
+      });
+    }
+    async function compressProofImage(file, maxChars) {
+      const rawDataUrl = await readFileAsDataUrl(file);
+      const img = await loadImageElement(rawDataUrl);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('canvas-unavailable');
+      let scale = Math.min(1, 1000 / Math.max(img.width || 1, img.height || 1));
+      let quality = 0.82;
+      let lastLength = Infinity;
+      for (let attempt = 0; attempt < 14; attempt++) {
+        canvas.width = Math.max(1, Math.round((img.width || 1) * scale));
+        canvas.height = Math.max(1, Math.round((img.height || 1) * scale));
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const out = canvas.toDataURL('image/jpeg', quality);
+        lastLength = out.length;
+        if (out.length <= maxChars) return out;
+        if (quality > 0.5) quality = Math.max(0.5, quality - 0.1);
+        else scale *= 0.82;
+        if (canvas.width <= 160 || canvas.height <= 160) break;
+      }
+      throw new Error('image-too-large:' + lastLength);
+    }
+    async function handleProofImageSelect(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      hideProofFormError();
+      if (!file.type || !file.type.startsWith('image/')) {
+        showProofFormError('구매내역 스크린샷은 이미지 파일(JPG·PNG 등)만 첨부할 수 있습니다.');
+        input.value = '';
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        showProofFormError('이미지 파일은 20MB 이하만 첨부할 수 있습니다.');
+        input.value = '';
+        return;
+      }
+      const status = document.getElementById('proofImageStatus');
+      proofImageProcessing = true;
+      if (status) status.textContent = '이미지를 최적화하는 중...';
+      try {
+        const dataUrl = await compressProofImage(file, PROOF_MAX_IMAGE_CHARS);
+        proofImageDataUrl = dataUrl;
+        const preview = document.getElementById('proofImagePreview');
+        const wrap = document.getElementById('proofImagePreviewWrap');
+        const meta = document.getElementById('proofImageMeta');
+        if (preview) preview.src = dataUrl;
+        if (wrap) wrap.classList.remove('hidden');
+        if (meta) meta.textContent = `✅ 첨부 완료 · 압축 후 약 ${Math.round(dataUrl.length / 1024)}KB`;
+        if (status) status.textContent = 'JPG·PNG 등 이미지 파일 · 자동 리사이즈/JPEG 압축으로 저장됩니다(최대 350KB).';
+      } catch (err) {
+        proofImageDataUrl = '';
+        input.value = '';
+        if (status) status.textContent = 'JPG·PNG 등 이미지 파일 · 자동 리사이즈/JPEG 압축으로 저장됩니다(최대 350KB).';
+        showProofFormError('이미지를 처리하지 못했습니다(350KB 이하로 압축 실패). 다른 이미지를 선택해 주세요.');
+      } finally {
+        proofImageProcessing = false;
+      }
+    }
+    function clearProofImage() {
+      proofImageDataUrl = '';
+      const input = document.getElementById('proofImageInput');
+      if (input) input.value = '';
+      const wrap = document.getElementById('proofImagePreviewWrap');
+      if (wrap) wrap.classList.add('hidden');
+      const preview = document.getElementById('proofImagePreview');
+      if (preview) preview.removeAttribute('src');
+      const meta = document.getElementById('proofImageMeta');
+      if (meta) meta.textContent = '';
+    }
+    function resetProofForm() {
+      const form = document.getElementById('proofForm');
+      if (form) form.reset();
+      clearProofImage();
+      hideProofFormError();
+      updateProofReviewCounter();
+      const nick = document.getElementById('proofNick');
+      if (nick) nick.focus();
+    }
+
+    /* --- 구매인증 등록 --- */
+    async function submitPurchaseProof(event) {
+      event.preventDefault();
+      hideProofFormError();
+      const nick = document.getElementById('proofNick').value.trim();
+      const email = document.getElementById('proofEmail').value.trim();
+      const productName = document.getElementById('proofProduct').value.trim();
+      const review = document.getElementById('proofReview').value.trim();
+      const reviewLen = countProofReviewChars(review);
+
+      if (nick.length < 2) return showProofFormError('닉네임은 2자 이상 입력해 주세요.');
+      if (nick.length > 20) return showProofFormError('닉네임은 20자 이하로 입력해 주세요.');
+      if (!isCleanText(nick)) return showProofFormError('비속어가 포함된 닉네임은 사용할 수 없습니다.');
+      if (!isValidEmail(email)) return showProofFormError('당첨 연락용 이메일을 올바른 형식으로 입력해 주세요. 예: name@email.com');
+      if (productName && !isCleanText(productName)) return showProofFormError('상품명에 부적절한 단어가 포함되어 있습니다.');
+      if (proofImageProcessing) return showProofFormError('스크린샷 이미지를 처리하는 중입니다. 잠시 후 다시 시도해 주세요.');
+      if (!proofImageDataUrl) return showProofFormError('구매내역 스크린샷 이미지를 첨부해 주세요. (필수)');
+      if (reviewLen < 30) return showProofFormError(`후기는 공백 제외 30자 이상 작성해 주세요. (현재 ${reviewLen}자)`);
+      if (review.length > 2000) return showProofFormError('후기는 2000자 이하로 입력해 주세요.');
+      if (!isCleanText(review)) return showProofFormError('후기에 비속어가 포함되어 있습니다. 다른 표현으로 작성해 주세요.');
+      if (!window.__cloudProofs) return showProofFormError('구매인증 저장소에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+
+      const btn = document.getElementById('proofSubmitBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '등록 중...'; }
+      try {
+        await window.__cloudProofs.createProof({
+          nick,
+          email,
+          productName,
+          review,
+          image: proofImageDataUrl,
+          createdAt: Date.now()
+        });
+        resetProofForm();
+        showToast('구매인증이 등록되었습니다. 감사합니다!');
+      } catch (err) {
+        console.warn('구매인증 등록 실패:', err);
+        showProofFormError('등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '구매인증 등록하기'; }
+      }
+    }
+
+    /* --- 구매인증 목록·댓글 실시간 구독 --- */
+    function initProofsBoard() {
+      if (proofBoardStarted) return;
+      const cloud = window.__cloudProofs;
+      if (!cloud) {
+        if (proofBoardRetryCount < 40) {
+          proofBoardRetryCount += 1;
+          setTimeout(initProofsBoard, 120);
+        } else {
+          setProofListStatus('구매인증 저장소에 연결하지 못했습니다. 잠시 후 페이지를 새로고침해 주세요.');
+        }
+        return;
+      }
+      proofBoardStarted = true;
+      setProofListStatus('구매인증 글을 불러오는 중...');
+      cloud.subscribeProofs((list, err) => {
+        if (err) {
+          console.warn('구매인증 목록을 불러오지 못했습니다:', err);
+          setProofListStatus('구매인증 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+          return;
+        }
+        purchaseProofs = Array.isArray(list) ? list : [];
+        syncProofCommentSubscriptions();
+        renderPurchaseProofs();
+      });
+      renderProofProductDatalist();
+    }
+    function syncProofCommentSubscriptions() {
+      const cloud = window.__cloudProofs;
+      if (!cloud) return;
+      const liveIds = new Set(purchaseProofs.map(p => p.id));
+      for (const [pid, unsub] of proofCommentUnsubs.entries()) {
+        if (!liveIds.has(pid)) {
+          try { unsub(); } catch (e) { /* 무시 */ }
+          proofCommentUnsubs.delete(pid);
+          proofCommentsMap.delete(pid);
+        }
+      }
+      purchaseProofs.forEach(p => {
+        if (proofCommentUnsubs.has(p.id)) return;
+        const unsub = cloud.subscribeComments(p.id, (comments, err) => {
+          if (err) {
+            console.warn('댓글을 불러오지 못했습니다:', err);
+            return;
+          }
+          proofCommentsMap.set(p.id, Array.isArray(comments) ? comments : []);
+          renderPurchaseProofs();
+        });
+        proofCommentUnsubs.set(p.id, typeof unsub === 'function' ? unsub : () => {});
+      });
+    }
+    function renderPurchaseProofs() {
+      const listEl = document.getElementById('proofList');
+      const emptyEl = document.getElementById('proofEmpty');
+      const countEl = document.getElementById('proofCount');
+      if (!listEl) return;
+      const count = purchaseProofs.length;
+      if (countEl) countEl.textContent = count ? `총 ${count}건` : '';
+      if (!count) {
+        listEl.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        setProofListStatus('');
+        return;
+      }
+      if (emptyEl) emptyEl.classList.add('hidden');
+      setProofListStatus('');
+      listEl.innerHTML = purchaseProofs.map(p => {
+        const safeId = escapeAttr(p.id);
+        const comments = proofCommentsMap.get(p.id) || [];
+        const commentItems = comments.map(c => `
+          <li class="rounded-lg bg-[#0E1014] border border-white/[0.06] px-3.5 py-2.5 space-y-1">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
+              <span class="font-semibold text-[#DFC38C]">${escapeAttr(maskEmail(c.email))}</span>
+              <span>${escapeAttr(formatProofDate(c.createdAt))}</span>
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line break-words">${escapeAttr(c.comment || '')}</p>
+          </li>`).join('');
+        const productHtml = p.productName
+          ? `<p class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFC38C] bg-[#C8A96E]/10 border border-[#C8A96E]/25 rounded-lg px-2.5 py-1">🛍️ ${escapeAttr(p.productName)}</p>`
+          : '';
+        return `
+          <article class="rounded-xl bg-[#15181F] border border-white/[0.08] hover:border-[#C8A96E]/35 transition overflow-hidden" data-proof-id="${safeId}">
+            <div class="p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#C8A96E] text-[#0E1014]">구매인증</span>
+                  <span class="font-bold text-white text-sm truncate max-w-[14rem] sm:max-w-xs">${escapeAttr(p.nick || '')}</span>
+                  <span class="text-[11px] text-slate-500">${escapeAttr(maskEmail(p.email))}</span>
+                </div>
+                <span class="text-[11px] text-slate-500">${escapeAttr(formatProofDate(p.createdAt))}</span>
+              </div>
+              ${productHtml}
+              <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line break-words">${escapeAttr(p.review || '')}</p>
+              <div class="rounded-lg overflow-hidden border border-white/10 bg-[#0E1014]">
+                <img src="${escapeAttr(p.image || '')}" alt="구매내역 스크린샷" loading="lazy" class="block w-full max-h-[440px] object-contain mx-auto" />
+              </div>
+              <div class="pt-3 border-t border-white/[0.06] space-y-2.5">
+                <p class="text-xs font-semibold text-slate-400">💬 댓글 <span class="text-[#DFC38C]">${comments.length}</span>개</p>
+                ${comments.length ? `<ul class="space-y-2">${commentItems}</ul>` : ''}
+                <form onsubmit="submitProofComment(event, '${safeId}')" novalidate class="space-y-2 pt-1">
+                  <div class="grid grid-cols-1 sm:grid-cols-[minmax(0,230px)_1fr] gap-2">
+                    <input type="email" id="commentEmail-${safeId}" maxlength="254" autocomplete="email" placeholder="본인 이메일 (필수)"
+                      class="w-full px-3 py-2 rounded-lg bg-[#0E1014] border border-white/15 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E] focus:ring-2 focus:ring-[#C8A96E]/25 transition" />
+                    <input type="text" id="commentText-${safeId}" maxlength="500" placeholder="댓글을 입력하세요"
+                      class="w-full px-3 py-2 rounded-lg bg-[#0E1014] border border-white/15 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#C8A96E] focus:ring-2 focus:ring-[#C8A96E]/25 transition" />
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="commentError-${safeId}" role="alert" class="hidden text-[11px] font-semibold text-rose-400"></span>
+                    <span class="text-[10px] text-slate-500">이메일은 ab***@domain.com 형태로 마스킹 표시됩니다.</span>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-[#1C2029] hover:bg-[#C8A96E] hover:text-[#0E1014] text-[#DFC38C] text-xs font-bold border border-[#C8A96E]/40 transition">댓글 등록</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+      scheduleRetranslate();
+    }
+    function showCommentError(el, message) {
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+    async function submitProofComment(event, proofId) {
+      event.preventDefault();
+      const emailInput = document.getElementById('commentEmail-' + proofId);
+      const textInput = document.getElementById('commentText-' + proofId);
+      const errEl = document.getElementById('commentError-' + proofId);
+      if (errEl) errEl.classList.add('hidden');
+      const email = ((emailInput && emailInput.value) || '').trim();
+      const comment = ((textInput && textInput.value) || '').trim();
+      if (!email) return showCommentError(errEl, '본인 이메일을 입력해야 댓글을 등록할 수 있습니다.');
+      if (!isValidEmail(email)) return showCommentError(errEl, '이메일 형식이 올바르지 않습니다. 예: name@email.com');
+      if (!comment) return showCommentError(errEl, '댓글 내용을 입력해 주세요.');
+      if (Array.from(comment).length > 500) return showCommentError(errEl, '댓글은 500자 이하로 입력해 주세요.');
+      if (!isCleanText(comment)) return showCommentError(errEl, '비속어가 포함된 댓글은 등록할 수 없습니다.');
+      if (!window.__cloudProofs) return showCommentError(errEl, '구매인증 저장소에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      const form = event.target;
+      const btn = form && form.querySelector ? form.querySelector('button[type="submit"]') : null;
+      if (btn) { btn.disabled = true; btn.textContent = '등록 중...'; }
+      try {
+        await window.__cloudProofs.createComment(proofId, { email, comment, createdAt: Date.now() });
+        if (textInput) textInput.value = '';
+        showToast('댓글이 등록되었습니다.');
+      } catch (err) {
+        console.warn('댓글 등록 실패:', err);
+        showCommentError(errEl, '댓글 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '댓글 등록'; }
+      }
     }
 
     function handleAdminButtonClick() {
